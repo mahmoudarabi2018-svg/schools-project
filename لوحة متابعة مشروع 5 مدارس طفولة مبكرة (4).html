@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لوحة متابعة مشروع 5 مدارس طفولة مبكرة - v27 — محاكاة الجدول الزمني (Simulation) والمسار الحرج (CPM) + العلاقات FF/SF/FS/SS</title>
+<meta name="claude:search" content="لوحة متابعة مشروع إنشاء 5 مدارس طفولة مبكرة في جدة: نسب الإنجاز والتقرير الأسبوعي والمستخلصات والمهام والمسار الحرج. تعمل كلوحة تحكم متعددة المستخدمين بتخزين مشترك. تشبه لوحات إدارة المشاريع الإنشائية وجداول Gantt وPrimavera.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--tx:#1b2430;--mu:#68758a;--bd:#e0e5ed;--ac:#1f5fbf;--ok:#1e9e5a;--wa:#d9822b;--bad:#c0392b;--tr:#e4e9f1;--in:#f8fafd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#18202a;--tx:#e8edf4;--mu:#93a0b3;--bd:#2a3442;--ac:#5b9cf5;--ok:#3fc380;--wa:#f0a050;--bad:#e05a4d;--tr:#2a3442;--in:#111820}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#18202a;--tx:#e8edf4;--mu:#93a0b3;--bd:#2a3442;--ac:#5b9cf5;--ok:#3fc380;--wa:#f0a050;--bad:#e05a4d;--tr:#2a3442;--in:#111820}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(ellipse at 85% -10%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 55%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--ok) 14%,transparent),transparent 50%);background-repeat:no-repeat;min-height:100%;color:var(--tx);font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}
+.w{max-width:1160px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:18px 0 8px}
+.mu{color:var(--mu);font-size:13px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;box-shadow:0 2px 12px rgba(20,40,80,.08)}
+.k b{display:block;font-size:22px;margin-top:2px}
+.s{cursor:pointer;transition:border-color .15s}.s:hover{border-color:var(--ac)}
+.s h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.bar{height:9px;background:var(--tr);border-radius:6px;overflow:hidden;margin:3px 0 8px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.bar.ok i{background:var(--ok)}.bar.pd i{background:var(--wa)}.bar.bad i{background:var(--bad)}
+.row{display:flex;justify-content:space-between;font-size:13px;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;background:var(--in);color:var(--mu);border:1px solid var(--bd);border-radius:8px;padding:1px 7px}
+.badge{font-size:11px;border-radius:8px;padding:2px 8px;font-weight:bold;border:1px solid transparent}
+.b-ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.b-wa{background:color-mix(in srgb,var(--wa) 15%,transparent);color:var(--wa);border-color:color-mix(in srgb,var(--wa) 35%,transparent)}
+.b-bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.b-mu{background:var(--in);color:var(--mu);border-color:var(--bd)}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 14px;cursor:pointer}
+button.l{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+button.x{background:transparent;color:var(--mu);padding:2px 8px;font-size:18px}
+input,select{font:inherit;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;max-width:100%}
+input[type=number]{width:100px}input.p{width:68px}
+.t{padding:9px 0;border-bottom:1px solid var(--bd)}.t:last-child{border:0}
+.t .row{align-items:center;font-size:14px}
+.ed{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.ed label{font-size:13px;color:var(--mu)}
+.fl{display:inline-flex;gap:5px;align-items:center;margin:4px 0 4px 14px;font-size:14px}.pr{display:none}
+.hide-val .val-box{display:none!important}
+.x-sk .sk,.x-mo .mo,.x-pf .pf,.x-kr .kr,.x-kn .kn,.x-kd .kd,.x-ee .ee,.x-tm .tm{display:none!important}
+input[type=date]{width:auto}
+.toast{position:fixed;bottom:16px;left:16px;background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:13px;z-index:99;display:none}
+.sub-wrap{margin-top:8px;padding:8px 10px;background:var(--in);border:1px dashed var(--bd);border-radius:10px}
+.sub-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.sub-row:last-child{border:0}
+.act-btn{cursor:pointer;color:var(--ac)}
+.act-btn:hover{text-decoration:underline}
+.chk{width:17px;height:17px;accent-color:var(--ac);cursor:pointer;vertical-align:middle}
+.t-mini{background:transparent;color:var(--ac);border:1px solid var(--bd);padding:3px 9px;font-size:12px;border-radius:6px}
+.t-mini.dng{color:#c0392b}
+.task-panel{position:sticky;top:10px;z-index:20;margin-bottom:12px}
+.task-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:13px;flex-wrap:wrap}
+.task-item:last-child{border:0}
+.sub-add{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+.eng-sheet{border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px;background:var(--in)}
+.analytics-box{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--card)}
+.chart-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:10px}
+.eng-bar-row{margin-bottom:10px}
+.eng-bar-row:last-child{margin-bottom:0}
+.print-sheet{display:none}
+.sheet-tbl{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.sheet-tbl th,.sheet-tbl td{border:1px solid #444;padding:6px 8px;text-align:right;vertical-align:top}
+.sheet-tbl th{background:#eef2f7;color:#111}
+.sheet-hdr{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:10px;gap:12px}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--tx:#111;--mu:#444;--bd:#999;--tr:#e5e5e5;--in:#fff}
+  body{background:#fff!important;color:#111!important;font-size:12px}
+  .w{padding:0;max-width:100%}
+  .np,button,.ee{display:none!important}
+  .pr{display:block}
+  body.print-eng-mode .screen-only{display:none!important}
+  body.print-eng-mode .print-sheet{display:block!important}
+  .eng-page{page-break-after:always;break-after:page}
+  .eng-page:last-child{page-break-after:auto;break-after:auto}
+}
+
+.report-box{border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--card)}
+.rep-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:10px}
+.mini-list{margin:6px 0 0;padding-right:18px;font-size:13px}
+.mini-list li{margin-bottom:4px}
+.eng-perf-row{padding:8px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.eng-perf-row:last-child{border:0}
+.rep-note{width:100%;min-height:66px;font:inherit;background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;box-sizing:border-box}
+
+.tab-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tab-btn{background:var(--in);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:bold}
+.tab-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}
+.gantt-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--in);padding:10px;position:relative}
+.gantt-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:980px}
+.gantt-tbl th,.gantt-tbl td{border:1px solid var(--bd);padding:5px 6px;vertical-align:middle}
+.gantt-tbl th{background:var(--card);position:sticky;top:0;z-index:2}
+.g-bar-track{position:relative;height:20px;background:var(--tr);border-radius:4px;overflow:visible}
+.g-stage-wrap{position:relative;min-width:980px}
+.g-rel-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.g-hdr-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--mu);margin-bottom:4px;padding:0 2px}
+.g-bar{position:absolute;top:2px;height:16px;border-radius:4px;font-size:10px;color:#fff;display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 4px;box-sizing:border-box}
+.g-bar.crit{background:var(--bad);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.g-bar.norm{background:var(--ac)}
+.g-bar.done{background:var(--ok)}
+.g-link{font-size:10px;color:var(--mu);font-family:monospace}
+.cpm-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin:10px 0}
+.cpm-card{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:10px}
+.cpm-card b{display:block;font-size:19px;margin-top:2px}
+
+
+.svg-overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.act-meta{font-size:11px;color:var(--mu)}
+.eng-extract-box{margin-top:12px;border:1px solid var(--bd);border-radius:10px;padding:12px;background:var(--card)}
+.eng-extract-card{border:1px solid var(--bd);border-radius:8px;padding:10px;margin-top:8px;background:var(--in)}
+
+
+.pm-lock-banner{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.pm-modal-backdrop{position:fixed;inset:0;background:rgba(10,16,26,.62);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.pm-modal{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;max-width:420px;width:100%;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.pm-panel{background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:16px;margin-bottom:14px}
+.pm-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px}
+.pm-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.pm-tbl th,.pm-tbl td{border:1px solid var(--bd);padding:6px 8px;text-align:right;vertical-align:middle}
+.pm-tbl th{background:var(--in)}
+.pm-locked-notice{background:color-mix(in srgb,var(--wa) 12%,transparent);border:1px solid color-mix(in srgb,var(--wa) 40%,transparent);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px}
+
+</style>
+</head>
+<body>
+<div class="w" id="app"><p class="mu" style="text-align:center;margin-top:30vh">جارٍ تحميل اللوحة…</p></div>
+<div class="toast" id="toast"></div>
+<script>
+(async function(){
+const BOQ_RAW=[["SW-EARTH", "موقع عام", "مدني", "LS", 1, 0, "أعمال التربة والحفر والردم"], ["SW-PAVE", "موقع عام", "مدني", "LS", 1, 0, "الرصف والأسفلت والإنترلوك والزراعة"], ["SW-STR", "موقع عام", "مدني", "LS", 1, 0, "الخرسانات والمباني الخارجية"], ["SW-EXP-JNT", "موقع عام", "مدني", "LS", 1, 0, "فواصل التمدد بالأسوار"], ["SW-ARCH", "موقع عام", "معماري", "LS", 1, 0, "الأسوار والبوابات والمظلات والعزل"], ["SW-FIN-FLR", "موقع عام", "معماري", "LS", 1, 0, "تشطيبات الأرضيات والدرج (جرانيت)"], ["SW-FIN-WALL", "موقع عام", "معماري", "LS", 1, 0, "تشطيبات الجدران والأسوار (بروفايل)"], ["SW-LANDSCAPE", "موقع عام", "معماري", "LS", 1, 0, "أعمال الزراعة والأشجار والشجيرات"], ["SW-FIRE", "موقع عام", "ميكانيكا", "LS", 1, 0, "شبكة ومعدات مكافحة الحريق الخارجية"], ["SW-WATER", "موقع عام", "ميكانيكا", "LS", 1, 0, "تغذية المياه والري والمضخات الخارجية"], ["SW-DRAIN", "موقع عام", "ميكانيكا", "LS", 1, 0, "شبكات الصرف الصحي والأمطار"], ["SW-ELEC", "موقع عام", "كهرباء", "LS", 1, 0, "التغذية والإنارة والنداء العام الخارجي"], ["MB-CV-ERTH", "مبنى رئيسي", "مدني", "LS", 1, 0, "حفر وإحلال ومعالجة النمل الأبيض"], ["MB-CV-CONC", "مبنى رئيسي", "مدني", "LS", 1, 0, "الأعمال الخرسانية والإنشائية"], ["MB-CV-BLK", "مبنى رئيسي", "مدني", "LS", 1, 0, "أعمال المباني والبلوك"], ["MB-AR-MTL", "مبنى رئيسي", "معماري", "LS", 1, 0, "الأعمال المعدنية والدرابزين"], ["MB-AR-FLR", "مبنى رئيسي", "معماري", "LS", 1, 0, "الأرضيات والتكسيات وقواطيع الحمامات"], ["MB-AR-DOR", "مبنى رئيسي", "معماري", "LS", 1, 0, "الأبواب والبوابات المعدنية"], ["MB-AR-WIN", "مبنى رئيسي", "معماري", "LS", 1, 0, "النوافذ والواجهات الزجاجية"], ["MB-AR-PNT", "مبنى رئيسي", "معماري", "LS", 1, 0, "اللياسة والدهانات والإيبوكسي"], ["MB-AR-CLG", "مبنى رئيسي", "معماري", "LS", 1, 0, "الأسقف المستعارة والبلاطات المعدنية"], ["MB-AR-FIT", "مبنى رئيسي", "معماري", "LS", 1, 0, "الأعمال الخشبية واللوحات الإرشادية"], ["MB-ME-LIFT", "مبنى رئيسي", "ميكانيكا", "LS", 1, 0, "المصعد"], ["MB-ME-SAN", "مبنى رئيسي", "ميكانيكا", "LS", 1, 0, "الأدوات الصحية والبرادة"], ["MB-ME-FIRE", "مبنى رئيسي", "ميكانيكا", "LS", 1, 0, "أنظمة ومعدات مكافحة الحريق"], ["MB-ME-WTR", "مبنى رئيسي", "ميكانيكا", "LS", 1, 0, "تغذية المياه والسخانات والمضخات"], ["MB-ME-DRN", "مبنى رئيسي", "ميكانيكا", "LS", 1, 0, "شبكات الصرف والتهوية"], ["MB-ME-HVAC", "مبنى رئيسي", "ميكانيكا", "LS", 1, 0, "التكييف والتهوية والدكت"], ["MB-MISC", "مبنى رئيسي", "ميكانيكا", "LS", 1, 0, "بنود متفرقة ميكانيكية"], ["MB-EL-CBL", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "الكابلات الكهربائية"], ["MB-EL-PNL", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "اللوحات الكهربائية وتحسين القدرة"], ["MB-EL-LGT", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "الإنارة الداخلية والطوارئ"], ["MB-EL-PWR", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "المقابس والمفاتيح والأجراس"], ["MB-EL-GND", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "التأريض والحماية من الصواعق"], ["MB-EL-IT", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "الشبكات والبيانات والتيار الخفيف"], ["MB-EL-PA", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "نظام النداء العام والصوتيات"], ["MB-EL-FA", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "نظام إنذار الحريق"], ["MB-EL-ACS", "مبنى رئيسي", "كهرباء", "LS", 1, 0, "نظام مراقبة الحضور والانصراف"], ["SR-CV-ERTH", "غرف خدمات وخزانات", "مدني", "LS", 1, 0, "حفر وإحلال ومعالجة الخزانات"], ["SR-CV-CONC", "غرف خدمات وخزانات", "مدني", "LS", 1, 0, "خرسانات الخزانات والغرف"], ["SR-CV-BLK", "غرف خدمات وخزانات", "مدني", "LS", 1, 0, "مباني البلوك للخدمات"], ["SR-AR-WPR", "غرف خدمات وخزانات", "معماري", "LS", 1, 0, "العزل المائي والحراري للخدمات"], ["SR-AR-PNT", "غرف خدمات وخزانات", "معماري", "LS", 1, 0, "لياسة ودهانات وإيبوكسي الخدمات"], ["SR-ME-FIRE", "غرف خدمات وخزانات", "ميكانيكا", "LS", 1, 0, "مكافحة حريق غرف الخدمات"], ["SR-ME-HVAC", "غرف خدمات وخزانات", "ميكانيكا", "LS", 1, 0, "تهوية وتكييف غرف الخدمات"], ["SR-EL-PNL", "غرف خدمات وخزانات", "كهرباء", "LS", 1, 0, "لوحات كهرباء الخدمات"], ["SR-EL-FA", "غرف خدمات وخزانات", "كهرباء", "LS", 1, 0, "إنذار حريق غرف الخدمات"]];
+const BOQ_SUBS={"SW-EARTH|موقع عام|مدني": [["SW-01", "بند", "LS", 1, 0, "إزالة الأنقاض وتنظيف الموقع والدمك"], ["SW-02", "بند", "M3", 1, 0, "حفر الأساسات ونزح المياه وسند الجوانب"], ["SW-03", "بند", "M3", 1, 0, "إحلال كسر حجري (1-10 سم) + جيوتكستايل 500 ميكرون"], ["SW-04", "بند", "M3", 1, 0, "إحلال كسر حجري (1-4 سم) + جيوتكستايل 500 ميكرون"], ["SW-05", "بند", "M3", 1, 0, "ردم إنشائي طبقات ≤25 سم ودمك ≥95%"], ["SW-06", "بند", "M3", 1, 0, "ردم بتربة منتقاة ومعتمدة"], ["SW-07", "بند", "M2", 1, 0, "تكسية ورصف جوانب المنحدرات حجرياً (≥50 سم)"], ["SW-08", "بند", "M2", 1, 0, "معالجة التربة ضد النمل الأبيض"]], "SW-PAVE|موقع عام|مدني": [["SW-P1", "بند", "M2", 1, 0, "حفر وإحلال (1-4 سم) وردم وتسوية (±50 سم)"], ["SW-P2", "بند", "M2", 1, 0, "إنترلوك 200x100x600 مم + Sub-base 20 سم"], ["SW-P3", "بند", "M2", 1, 0, "خرسانة أرضيات مسلحة ومطبوعة (30 MPa)"], ["SW-P4", "بند", "M2", 1, 0, "جلسات وأحواض زرع خارجية وبلاط 400x400 مم"], ["SW-P5", "بند", "LS", 1, 0, "عشب طبيعي وبحص زيرو ومقاعد وسلال خرسانية"], ["SW-P6", "بند", "ML", 1, 0, "طروفيات مشطوفة ومصدات إطارات خرسانية"], ["SW-P7", "بند", "M2", 1, 0, "سفلتة مواقف السيارات (أسفلت 7 سم + MCI + ثيرموبلاستيك)"]], "SW-STR|موقع عام|مدني": [["SW-S1", "بند", "M3", 1, 0, "خرسانة عادية أسفل القواعد والميد (10 سم، مقاوم كبريتات)"], ["SW-S2", "بند", "M3", 1, 0, "قواعد وميدات وشدادات ورقاب أعمدة (مقاوم كبريتات)"], ["SW-S3", "بند", "M3", 1, 0, "حوائط ساندة وأعمدة وكمرات ودرج ورامب (30 MPa)"], ["SW-S4", "بند", "M2", 1, 0, "مباني بلوك أسمنتي 200 مم وعتب وبلك مصمت"]], "SW-EXP-JNT|موقع عام|مدني": [["SW-J1", "بند", "ML", 1, 0, "فواصل تمدد بالأسوار وتغطية شريحة ألمنيوم 5 سم"]], "SW-ARCH|موقع عام|معماري": [["SW-A1", "بند", "ML", 1, 0, "درابزين رامب المدخل ستانلس ستيل 316A (2 مم، Ø50)"], ["SW-A2", "بند", "ML", 1, 0, "سواتر شرائح معدنية أعلى الأسوار (ارتفاع 2 م + حسابات)"], ["SW-A3", "بند", "M2", 1, 0, "مظلات معدنية مجلفنة PVDF (1050 جم/م2)"], ["SW-A4", "بند", "M2", 1, 0, "عزل بيتومين وجهين + ممبرين طبقتين (4 مم) للأساسات"], ["SW-A5", "بند", "Nr", 1, 0, "بوابة حديدية خارجية"]], "SW-FIN-FLR|موقع عام|معماري": [["SW-FL1", "بند", "M2", 1, 0, "شرائح جرانيت بيانكو سعودي خشن (1500x300x30 مم)"], ["SW-FL2", "بند", "M2", 1, 0, "ترابيع جرانيت (400x400x25 مم) للراميات"], ["SW-FL3", "بند", "ML", 1, 0, "درج جرانيت بيانكو بشفة كاربوراندوم ووزرات"]], "SW-FIN-WALL|موقع عام|معماري": [["SW-WL1", "بند", "M2", 1, 0, "لياسة أسمنتية للأسوار والحوائط الساندة"], ["SW-WL2", "بند", "M2", 1, 0, "دهان بروفايل 3 مم + دهان شفاف واقٍ خارجي"]], "SW-LANDSCAPE|موقع عام|معماري": [["SW-L1", "بند", "Nr", 1, 0, "أشجار كبيرة (Acacia saligna) ومتوسطة (Albizia lebbeck)"], ["SW-L2", "بند", "Nr", 1, 0, "شجيرات (Atriplex halimus) وغطاء خضري"]], "SW-FIRE|موقع عام|ميكانيكا": [["SW-F1", "بند", "ML", 1, 0, "خطوط حريق HDPE PN16 SDR11 (50، 65 مم، 4\"، 6\")"], ["SW-F2", "بند", "Nr", 1, 0, "محابس بوابة وعدم رجوع UL&FM وغرف (50-160 مم)"], ["SW-F3", "بند", "Nr", 1, 0, "كابينة حريق 1.5\" (30 م) ووصلة سيامية UL&FM"]], "SW-WATER|موقع عام|ميكانيكا": [["SW-W1", "بند", "ML", 1, 0, "تغذية مياه PPR PN16 (25-50 مم) ومحابس وتوصيل عمومي"], ["SW-W2", "بند", "ML", 1, 0, "ري HDPE PN16 (25-50 مم) وغرف محابس (20-40 مم)"], ["SW-W3", "بند", "LS", 1, 0, "شبكة ري ثانوية ومضخات أفقية (15 GPM، 30 م، 1+1)"]], "SW-DRAIN|موقع عام|ميكانيكا": [["SW-D1", "بند", "ML", 1, 0, "صرف صحي uPVC Class 4 (50-200 مم) وجاليتراب وتوصيل عمومي"], ["SW-D2", "بند", "Nr", 1, 0, "غرف تفتيش ومناهل معزولة (0.6x0.6، 0.9x0.6، Ø1.0 م)"], ["SW-D3", "بند", "ML", 1, 0, "صرف أمطار uPVC Class 4 (150-200 مم) وغرف ونقاط حوش"]], "SW-ELEC|موقع عام|كهرباء": [["SW-E1", "بند", "LS", 1, 0, "رسوم إيصال 500 kVA (13.8/0.4 kV) + 10% + لوحة MDB 1600A"], ["SW-E2", "بند", "Nr", 1, 0, "غرف تفتيش كهرباء واتصالات (600، 800، 1200 مم)"], ["SW-E3", "بند", "ML", 1, 0, "كابلات CU/XLPE/PVC غير مسلحة (300-10 مم2) ومواسير uPVC"], ["SW-E4", "بند", "Nr", 1, 0, "إنارة خارجية LED (F4, F10) وفوتوسيل ولوحات"], ["SW-E5", "بند", "LS", 1, 0, "نداء عام خارجي Horn Speaker 20W IP66 + كابلات LSZH"]], "MB-CV-ERTH|مبنى رئيسي|مدني": [["101", "بند", "M3", 1, 0, "حفر التربة ونزح المياه وسند الجوانب + إحلال (1-10 و1-4 سم) + جيوتكستايل 500 ميكرون"], ["102", "بند", "M3", 1, 0, "ردم إنشائي (طبقات ≤25 سم، دمك ≥95%) وردم بتربة منتقاة"], ["103", "بند", "M2", 1, 0, "معالجة التربة ضد النمل الأبيض (أسفل الأساسات والميد والبلاطات)"]], "MB-CV-CONC|مبنى رئيسي|مدني": [["181", "بند", "M3", 100, 0, "خرسانة عادية (10 سم، مقاوم كبريتات + PE 0.15 مم) للقواعد (150/200/250 kN/m2)"], ["195", "بند", "M3", 100, 0, "هيكل سفلي مسلح (مقاوم كبريتات، 35 MPa) ورقاب وميدات ودرج/رامب"], ["200", "بند", "M3", 710, 0, "هيكل علوي وبلاطات (مصمتة وDouble Slab 70 سم) وقواعد ماكينات (WWF 252) وGRC وأرضيات 35 MPa"]], "MB-CV-BLK|مبنى رئيسي|مدني": [["210", "بند", "M2", 1, 0, "بلوك مصمت وعادي (100، 150، 200، 300 مم) وفق SBC 801"], ["211", "بند", "M2", 1, 0, "بلوك معزول حرارياً للواجهات (300 مم و400 مم + بوليسترين 50 مم)"]], "MB-AR-MTL|مبنى رئيسي|معماري": [["220", "بند", "ML", 1, 0, "درابزين داخلي مجلفن إيبوكسي (فناء/درج/أرضي) ورامب ستانلس 316A"], ["221", "بند", "LS", 1, 0, "سلم بحاري بقفص حماية + سواري علم (3م/2م) + مقاعد خشبية + تغطية منور + معبر دكت"]], "MB-AR-FLR|مبنى رئيسي|معماري": [["240", "بند", "M2", 1, 0, "جرانيت (400x400x20، رامبات 30، درج كاربوراندوم)، بورسلين، سنديان، تيرازو، فينيل، EPDM"], ["241", "بند", "M2", 1, 0, "تكسيات جدران بورسلين وسيراميك 7 مم وMDF سنديان ووزرة جرانيت + إيبوكسي غرف كهرباء"], ["242", "بند", "LS", 1, 0, "قواطيع وأبواب فينوليك للحمامات + كاونتر رخام صناعي 25 مم"]], "MB-AR-DOR|مبنى رئيسي|معماري": [["250", "بند", "Nr", 1, 0, "أبواب ألمنيوم وزجاج مقوى + أبواب معدنية جوفاء ومقاومة للحريق"]], "MB-AR-WIN|مبنى رئيسي|معماري": [["260", "بند", "Nr", 1, 0, "نوافذ ألمنيوم (مزدوج، مفرد، مقاوم للحريق) مع شبك حماية"], ["261", "بند", "M2", 1, 0, "واجهات زجاجية Curtain Wall (مفرد، مزدوج، مقاوم للحريق)"]], "MB-AR-PNT|مبنى رئيسي|معماري": [["273", "بند", "M2", 7500, 0, "لياسة أسمنتية (جدران وأسقف) + دهان مغناطيسي للسبورات + دهانات خارجية"], ["274", "بند", "M2", 4300, 0, "دهانات أكريليك داخلية + بلاستيكية للأسقف + جبس بورد 12.5 مم + ألمنيوم 600x600"], ["282", "بند", "M2", 2450, 0, "دهانات بروفايل 3 مم + عزل بيتومين وممبرين (أساسات، مصعد، حمامات، سطح رغوي XPS 10 سم)"]], "MB-AR-FIT|مبنى رئيسي|معماري": [["300", "بند", "LS", 1, 0, "خزائن ألمنيوم/فورمايكا وسفلية رخام 24 مم + أرفف خشبية + لوحات تعريف وإرشاد"], ["301", "بند", "LS", 1, 0, "قضبان حماية زوايا مطاطية + إكسسوارات حمامات (مرايا، موزعات، مجفف، معاقين)"]], "MB-ME-LIFT|مبنى رئيسي|ميكانيكا": [["320", "بند", "Nr", 1, 0, "مصعد ركاب MRL Gearless (توقفان، 1050 كجم، EN 81-20/50، مكافحة عدوى)"], ["321", "بند", "LS", 1, 0, "اختبارات طرف ثالث ومعايرة وتشغيل وتسليم المصعد"]], "MB-ME-SAN|مبنى رئيسي|ميكانيكا": [["340", "بند", "Nr", 1, 0, "مراحيض (شرقي، معلق، أطفال، معاقين)، مغاسل، حوض مطبخ بفصل دهون، حوض نظافة"], ["341", "بند", "Nr", 1, 0, "برادات مياه بفلتر 7 مراحل + UV"]], "MB-ME-FIRE|مبنى رئيسي|ميكانيكا": [["360", "بند", "LS", 1, 0, "مواسير حريق ASTM A53 Sch 40 (25-150 مم) + محابس Zone UL/FM + رشاشات K5.6"], ["361", "بند", "Nr", 1, 0, "كابينة حريق ستانلس 1\" (30 م) + طفايات (بودرة 6 كجم، CO2، أتوماتيك)"]], "MB-ME-WTR|مبنى رئيسي|ميكانيكا": [["375", "بند", "ML", 1, 0, "تغذية مياه CPVC Sch 80 (20-65 مم) ومحابس بوابة وHose Bib"], ["376", "بند", "Nr", 1, 0, "سخانات EWH (30-100 لتر) + خزان علوي فايبر جلاس + مضخات VFD (60 GPM، 15.5 م، 1+1)"]], "MB-ME-DRN|مبنى رئيسي|ميكانيكا": [["385", "بند", "ML", 1, 0, "صرف ومطر uPVC Class 4 (50-110 مم) + مصائد ستانلس 304 وArea Drain وتنظيف"], ["386", "بند", "LS", 1, 0, "مخارج صرف سطح (110، 75 مم مجلفن) وهوايات وتهوية"]], "MB-ME-HVAC|مبنى رئيسي|ميكانيكا": [["392", "بند", "Nr", 42, 0, "وحدات DX-split (FCU01-07، R410/A1، SASO 2663) + ستائر هوائية"], ["400", "بند", "Nr", 1, 0, "وحدات FAHU/FACCU (1440 و2160 L/S) + مراوح طرد EF-RF وCassette EF"], ["413", "بند", "Kg", 700, 0, "دكت SMACNA (عيار 22/24/26، عزل داخلي/خارجي، Cladding) + مخمدات دخان + جريلات"]], "MB-MISC|مبنى رئيسي|ميكانيكا": [["430", "بند", "LS", 1, 0, "عوازل واختبارات تشغيل وضغط"]], "MB-EL-CBL|مبنى رئيسي|كهرباء": [["450", "بند", "ML", 1, 0, "كابلات CU/XLPE/PVC غير مسلحة (4C×10 إلى 4C×185 مم² + تأريض)"]], "MB-EL-PNL|مبنى رئيسي|كهرباء": [["470", "بند", "Nr", 1, 0, "لوحة SMDB (800/1000A ACB) + لوحات فرعية (LP-GF/FF, PP-GF/FF, PP-UPS, UPS-02, MCC-AC1/2)"], ["471", "بند", "LS", 1, 0, "مكثفات 200 kVAR + نظام UPS (15 و10 kVA، IGBT، 30 دقيقة)"]], "MB-EL-LGT|مبنى رئيسي|كهرباء": [["490", "بند", "Nr", 1, 0, "إنارة LED داخلية وخارجية (A1-A5, A7, A12, Bulkhead, Strip LED)"], ["491", "بند", "Nr", 1, 0, "مخارج وطوارئ LED (A2E-A4E, A9 Sustain, A10, A11، بطارية 3 ساعات، IP65)"]], "MB-EL-PWR|مبنى رئيسي|كهرباء": [["510", "بند", "Nr", 1, 0, "مقابس (13A، 25A، 30A، IP65) + مفاتيح سخانات/مكيفات + مفاتيح فصل + علب أرضية"], ["511", "بند", "LS", 1, 0, "نظام أجراس مدرسية (3×4 مم²، أزرار، أجراس 6 بوصة)"]], "MB-EL-GND|مبنى رئيسي|كهرباء": [["530", "بند", "LS", 1, 0, "تأريض (نحاس ≥120 مم²، Clean Earth، Test Pit) + مانعات صواعق"]], "MB-EL-IT|مبنى رئيسي|كهرباء": [["540", "بند", "LS", 1, 0, "هاتف IP/PABX + بيانات CAT6A (Core/Edge Switches, Racks 42/36U, HDMI/USB, Wi-Fi) + حضور وانصراف (200 موظف)"]], "MB-EL-PA|مبنى رئيسي|كهرباء": [["560", "بند", "LS", 1, 0, "نداء عام (كابينة 240W، 6 مناطق، سماعات سقف/جدار/خارجية 20W، EMT 3/4\")"]], "MB-EL-FA|مبنى رئيسي|كهرباء": [["575", "بند", "LS", 1, 0, "إنذار حريق معنون (4 مناطق، LSZH 105°C، ADC، كواشف، أجراس فلاشر، Modules)"]], "SR-CV-ERTH|غرف خدمات وخزانات|مدني": [["601", "بند", "M3", 1, 0, "حفر وإحلال (1-10 و1-4 سم) ودمك (≥95%) لغرف الكهرباء والخزانات"], ["602", "بند", "M2", 1, 0, "معالجة تربة ضد النمل الأبيض للغرف والخزانات"]], "SR-CV-CONC|غرف خدمات وخزانات|مدني": [["620", "بند", "M3", 1, 0, "خرسانات غرفة الكهرباء (عادية 10 سم، قواعد، أرضيات، رقاب، أعمدة، كمرات، سقف)"], ["621", "بند", "M3", 1, 0, "خرسانات خزان المياه الأرضي وغرفة المضخات (قواعد، حوائط، سقف، قواعد ماكينات، Screed 50 مم)"]], "SR-CV-BLK|غرف خدمات وخزانات|مدني": [["640", "بند", "M2", 1, 0, "مباني بلوك غرفة الكهرباء (200 عادي/معزول) وحماية الخزان (100 مصمت و200)"]], "SR-AR-WPR|غرف خدمات وخزانات|معماري": [["650", "بند", "M2", 1, 0, "أبواب سكيكو/معدنية وبوابات وشبابيك لوفر + أغطية زهر ثقيل وسلم مجلفن"], ["651", "بند", "M2", 1, 0, "عزل بيتومين وممبرين 4 مم + إيبوكسي داخلي للخزان (2×200 ميكرون) + تشطيب سطح XPS 10 سم"]], "SR-AR-PNT|غرف خدمات وخزانات|معماري": [["660", "بند", "M2", 1, 0, "إيبوكسي أرضيات + لياسة ودهانات مستحلب وبروفايل 3 مم + بياض مانع للمياه (سيكا) + لوحات"]], "SR-ME-FIRE|غرف خدمات وخزانات|ميكانيكا": [["680", "بند", "LS", 1, 0, "طفايات بودرة وCO2 (6 كجم) لغرفة الكهرباء والخزان + مواسير حريق Sch 40 (100 و160 مم)"], ["681", "بند", "LS", 1, 0, "مجموعة مضخات حريق (كهرباء + ديزل + Jockey 500 GPM، 7 بار، NFPA 20)"]], "SR-ME-HVAC|غرف خدمات وخزانات|ميكانيكا": [["690", "بند", "LS", 1, 0, "مضخات نقل مياه (40 GPM، 3 بار، 1+1) وصرف/تهوية (uPVC Class 4/5، 110 و160 مم)"], ["691", "بند", "LS", 1, 0, "مراوح طرد غرفة الكهرباء (EF-01 169 l/s) وغرفة المضخات (EF-01 300 l/s)"]], "SR-EL-PNL|غرف خدمات وخزانات|كهرباء": [["700", "بند", "Nr", 1, 0, "لوحة DP-ER (40AT/63AF) ولوحة PB-FP (50/630) + إنارة F6E/F4 + مقابس IP66 + مفاتيح فصل (300A/200A)"], ["701", "بند", "LS", 1, 0, "تأريض (نحاس 150 مم²، Clean Earth ≤3 أوم) + صناديق تجميع تيار خفيف وجهد منخفض"]], "SR-EL-FA|غرف خدمات وخزانات|كهرباء": [["710", "بند", "LS", 1, 0, "إنذار حريق معنون (كواشف متعددة، كاسر زجاج، أجراس فلاشر، كوابل LSZH) لغرفة الكهرباء والخزان"]], "MB-AR-CLG|مبنى رئيسي|معماري": [["274-A", "بند", "M2", 1, 0, "بلاطات معدنية 600x600 (كليبس / دروب) + تعليق وتسوية"],["274-B", "بند", "M2", 1, 0, "جبس بورد 12.5 مم (عادي / مقاوم للرطوبة والحريق)"],["274-C", "بند", "Nr", 1, 0, "فتحات صيانة وتكييف وإنارة (Access Panels & MEP Cutouts)"],["274-D", "بند", "LS", 1, 0, "اعتماد عينات الأسقف المستعارة والاستلام النهائي"]],"MB-EL-ACS|مبنى رئيسي|كهرباء": [["580", "بند", "LS", 1, 0, "أجهزة بصمة وكروت (200 مستخدم، 30,000 سجل، TCP/IP) + تمديدات وبرمجة"]]};
+const DISC_ROLE={مدني:'pe',معماري:'pe',ميكانيكا:'me',كهرباء:'el'};
+const ROLE_LABEL={pe:'مهندس المشروع / مدني ومعماري',me:'مهندس الميكانيكا',el:'مهندس الكهرباء',sf:'مهندس السلامة',sv:'مهندس المساحة'};
+
+const K='schools5_xlsx_v27_pm_portal', TK='schools5_weekly_tasks_v4', CK='schools5cfg_v24';
+/*KV_BEGIN*/
+const memStore={};
+const LOCAL=new Set(['schools5_active_role_v30','schools5_active_school_v30','schools5_active_dept_v30','schools5_pm_sk_v30']);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return memStore[k]||null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){memStore[k]=v}};
+let DB=null,SYNC=false;const DOCS={},LASTW={},PEND={};
+const CH=60000,did=(k,p,c)=>k+'~'+p+'~'+c;
+function kvRead(k,p){const d=DOCS[did(k,p,0)];if(!d||typeof d.v!=='string')return null;let s=d.v;for(let c=1;c<(d.c||1);c++){const x=DOCS[did(k,p,c)];if(!x||typeof x.v!=='string')return null;s+=x.v}return s}
+const getLS=k=>{
+  if(!SYNC||LOCAL.has(k))return lsGet(k);
+  if(k===K){const a=[];for(let i=0;;i++){const s=kvRead(k,i);if(s===null)break;a.push(s)}return a.length?'['+a.join(',')+']':null}
+  return kvRead(k,'');
+};
+function kvPut(k,p,str){
+  const id=did(k,p,0);if(LASTW[id]===str)return;LASTW[id]=str;
+  const n=Math.max(1,Math.ceil(str.length/CH));
+  for(let c=n-1;c>=0;c--){const dd={v:str.slice(c*CH,(c+1)*CH)};if(c===0)dd.c=n;DOCS[did(k,p,c)]=dd;
+    DB.doc('kv/'+did(k,p,c)).set(dd).catch(e=>{if(!window.__ro){window.__ro=1;toast('تعذر الحفظ في التخزين المشترك (صلاحية قراءة فقط أو انقطاع)')}});}
+}
+const setLS=(k,v)=>{
+  lsSet(k,v);if(!SYNC||LOCAL.has(k))return;
+  clearTimeout(PEND[k]);
+  PEND[k]=setTimeout(()=>{if(k===K){try{JSON.parse(v).forEach((s,i)=>kvPut(k,i,JSON.stringify(s)))}catch(e){}}else kvPut(k,'',v)},600);
+};
+async function kvBoot(){
+  try{DB=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),8000))])}catch(e){DB=null}
+  if(!DB)return;
+  try{
+    const snap=await Promise.race([DB.collection('kv').limit(1000).get(),new Promise((_,j)=>setTimeout(j,10000))]);
+    if(snap.metadata&&snap.metadata.fromCache){DB=null;return}
+    snap.docs.forEach(d=>{DOCS[d.id]=d.data()});
+    SYNC=true;
+    DB.collection('kv').limit(1000).onSnapshot(sn=>{
+      let ch=false;
+      sn.docChanges().forEach(x=>{if(x.doc.metadata&&x.doc.metadata.hasPendingWrites)return;
+        if(x.type==='removed'){if(DOCS[x.doc.id]){delete DOCS[x.doc.id];ch=true}return}
+        const d=x.doc.data(),o=DOCS[x.doc.id];if(!o||o.v!==d.v||o.c!==d.c){DOCS[x.doc.id]=d;ch=true}});
+      if(ch&&window.__kvChanged)window.__kvChanged();
+    },()=>{});
+  }catch(e){DB=null;SYNC=false}
+}
+/*KV_END*/
+const compressImage=(file,maxW=1024,quality=0.72)=>new Promise(resolve=>{
+  const reader=new FileReader();
+  reader.onerror=()=>resolve(null);
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onerror=()=>resolve(ev.target.result);
+    img.onload=()=>{
+      let w=img.width,h=img.height;
+      if(w>maxW){h=Math.round((h*maxW)/w);w=maxW;}
+      const c=document.createElement('canvas');
+      c.width=w;c.height=h;
+      const ctx=c.getContext('2d');
+      ctx.drawImage(img,0,0,w,h);
+      try{resolve(c.toDataURL('image/jpeg',quality));}catch(e){resolve(ev.target.result);}
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+const ds=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const sp=(t,v)=>{const d=ds(0);t.p=v;t.h=(t.h||[]).filter(x=>x.d!=d);t.h.push({d,p:v})};
+const toast=m=>{const el=document.getElementById('toast');if(!el)return;el.textContent=m;el.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>el.style.display='none',2400)};
+const makeItems=seed=>BOQ_RAW.map(([id,z,d,u,q,v,n],idx)=>{
+  const p=seed?Math.min(100,Math.max(0,((idx*13+seed*19)%105)-15)):0;
+  return {id,z,d,u,q,v,n,p,s:ds(-90+(idx%25)*3),d2:ds(15+(idx%20)*4),h:p?[{d:ds(0),p}]:[]};
+});
+const TM=[['الصالحية 1','أحمد زيادة'],['الصالحية 2','محمد محمود'],['المنارات','أسامة صلاح'],['قباء','عبدالمنعم محمد'],['الرياض','محمود أبو زيد']];
+const def=()=>TM.map(([n,pe],i)=>({n,b:8909000,pd:[3100000,2400000,1900000,1200000,500000][i]||0,m:{pe,el:'محمد عبد العزيز',me:'عبد الحميد السيد',sf:'محمد نور',sv:'سامح جلال'},t:makeItems(0)}));
+await kvBoot();toast(SYNC?'متصل بالتخزين المشترك':'وضع محلي: التعديلات على هذا الجهاز فقط');
+let S;try{S=JSON.parse(getLS(K))}catch(e){}
+if(!Array.isArray(S)||!S.length){S=def();setLS(K,JSON.stringify(S))}
+S.forEach(s=>{if(s&&Array.isArray(s.t)&&!s.t.some(t=>t.id==='MB-AR-CLG')){const idx=s.t.findIndex(t=>t.id==='MB-AR-PNT');const item={id:'MB-AR-CLG',z:'مبنى رئيسي',d:'معماري',u:'LS',q:1,v:0,n:'الأسقف المستعارة والبلاطات المعدنية',p:0,s:ds(0),d2:ds(20),h:[]};if(idx>=0)s.t.splice(idx+1,0,item);else s.t.push(item);}});
+let WT;try{WT=JSON.parse(getLS(TK))}catch(e){}
+if(!Array.isArray(WT))WT=[];
+const save=()=>setLS(K,JSON.stringify(S));
+const saveWT=()=>setLS(TK,JSON.stringify(WT));
+/*WK_BEGIN*/
+const WK_KEY='schools5_wk_data_v1';
+const WK={"project":{"week":59,"date":"15-12-2026","cutoff":"10-12-2026","start":"11-11-2025","handover":"11-05-2027","contract":43990700,"students":3000,"planned":72.39,"actual":76.3,"invoiced":60.67,"spi":1.05,"elapsed":72,"cash":{"planned":31.84,"earned":33.56,"invoiced":26.69},"mp":[673,687],"eq":[119,122],"safeMH":356142,"mpHist":{"W53":[678,680],"W54":[744,767],"W55":[735,750],"W56":[711,726],"W57":[684,698],"W58":[673,687],"W59":[673,687]}},"issues":[{"t":"تعارض بين متطلبات العميل ومواصفات العقد أدى لتأخر إنهاء العقود، مع ارتفاع الأسعار بسبب السوق","a":"مواءمة فورية بين المتطلبات ووثائق العقد، واعتماد النطاق النهائي، وتسريع القرارات، والنظر في تسوية الأسعار","o":"العميل / المهندس","s":"Open"},{"t":"مشكلة في إجراءات التفويض لدى مكتب الترخيص تمنع متابعة إصدار التصاريح","a":"تسريع العميل لإجراءات التفويض وإصدار الموافقات المطلوبة لاستئناف متابعة التصاريح","o":"العميل","s":"Open"}],"risks":[{"t":"تأخر صرف المستخلصات المرحلية","o":"Owner","sc":15,"sev":"High","end":"Throughout Project"},{"t":"تأخر إصدار التصاريح","o":"Owner","sc":15,"sev":"High","end":"07-Dec-26"},{"t":"تأخر توريد المواد","o":"Contractor","sc":12,"sev":"Medium","end":"01-Dec-26"},{"t":"ظروف جوية سيئة","o":"-","sc":6,"sev":"Low","end":"Throughout Project"},{"t":"حادث سلامة","o":"Contractor","sc":10,"sev":"Low","end":"Throughout Project"}],"schools":[{"n":"الصالحية 1","contract":8909000,"planned":72.75,"actual":76.81,"invoiced":62.72,"mp":[126,129],"sub":{"SD":[302,2,300,0],"IR":[385,26,347,12],"RFI":[1,0,1,0],"MAT":[62,7,54,1]},"invoices":[313120,803880,577200,194650,864850,337850,629945,223055,484800,421480,736720],"open":["Gray Water Tank: Plaster Works 50% / Elec. Works 1st Fix 0% / Mech. Works 1st Fix 0%"],"look":["MB-Plastering 1ST Fix 100% ELEV. 01 & 03","MB-Plastering 2ND Fix 100% ELEV. 01 & 03","Paint for Shafts & Parapet Primer 100%","Internal Walls Paint Primer-WT 100%","Main Building- (G.F) Aluminium Perforated 20%","Main Building- (G.F) Granite Threshold 20%","Main Building- (F.F) 50%"]},{"n":"الصالحية 2","contract":8712700,"planned":72.14,"actual":76.08,"invoiced":62.24,"mp":[123,126],"sub":{"SD":[302,2,300,0],"IR":[449,24,415,10],"RFI":[1,0,1,0],"MAT":[52,7,42,3]},"invoices":[317250,662750,618400,707300,354500,327850,652625,248253,484403,374370,675475],"open":["Gray Water Tank: Elec. Works 1st Fix 0% / Mech. Works 1st Fix 0%"],"look":["ELEC.RM-Plastering 1st Fix 100%","ELEC.RM-Plastering 2ND Fix 100%","Paint for Shafts & Parapet Primer 100%","Internal Walls Paint Primer-WT 100%","Main Building- (G.F) Aluminium Perforated 20%","Main Building- (G.F) Granite Threshold 20%","Main Building- (F.F) 50%"]},{"n":"الرياض","contract":8715000,"planned":72.08,"actual":76.14,"invoiced":59.39,"mp":[124,127],"sub":{"SD":[302,7,295,0],"IR":[375,13,358,4],"RFI":[1,0,1,0],"MAT":[90,5,77,8]},"invoices":[247873,515427,489200,564250,656900,555305,335025,555340,595045,661185],"open":["Main Building: R.F Insulation 85%"],"look":["B03 & B05 & BO6 – External Plastering 1ST Fix 100%","Paint for Shafts & Parapet Primer 100%","Internal Walls Paint Primer-WT 100%","Main Building- (G.F) Aluminium Perforated 20%","Main Building- (G.F) Granite Threshold 20%","Main Building- (F.F) 50%"]},{"n":"المنارات","contract":8705000,"planned":72.11,"actual":76.32,"invoiced":59.16,"mp":[172,175],"sub":{"SD":[302,7,295,0],"IR":[588,34,546,8],"RFI":[1,0,1,0],"MAT":[61,1,59,1]},"invoices":[238600,524700,287625,284850,655650,359350,658843,375232,648885,542105,573976],"open":[],"look":["MB-Plastering 1ST Fix 100% ELEV. 01 & 04","MB-Plastering 2nd Fix 100% ELEV. 01 & 04","B05-Plastering 2ND Fix 50%","Paint for Shafts & Parapet Primer 100%","Internal Walls Paint Primer-WT 100%","Main Building- (G.F) Aluminium Perforated 20%","Main Building- (G.F) Granite Threshold 20%","Main Building- (F.F) 50%"]},{"n":"قباء","contract":8949000,"planned":72.87,"actual":76.12,"invoiced":59.82,"mp":[127,130],"sub":{"SD":[302,5,297,0],"IR":[558,29,517,12],"RFI":[1,0,1,0],"MAT":[67,1,65,1]},"invoices":[322720,592780,482800,213410,448140,263350,727989,397186,607755,676395,620842],"open":[],"look":["MB-Plastering 1ST Fix 100% ELEV. 01","MB-Plastering 2ND Fix 100% ELEV. 01 & 03 & 04","Main Building – Putty Coat (G.F) 100%","Main Building – Putty Coat (F.F) 100%","Paint for Shafts & Parapet Primer 30%","Internal Walls Paint Primer-WT 50%","Main Building- (G.F) Aluminium Perforated 20%","Main Building- (G.F) Granite Threshold 20%","Main Building- (F.F) 50%"]}]};
+let WKD=null;try{WKD=JSON.parse(getLS(WK_KEY))}catch(e){}
+if(!WKD||!WKD.project||WKD.project.week<WK.project.week)WKD=WK;
+function wkApply(W){
+  S.forEach(s=>{const w=(W.schools||[]).find(x=>x.n===s.n);if(!w)return;
+    if(s.wk&&s.wk.week>=W.project.week)return;
+    s.b=w.contract;s.pd=(w.invoices||[]).reduce((a,b)=>a+b,0);s.manualP=w.actual;s.wk=Object.assign({week:W.project.week},w);});
+  save();setLS(WK_KEY,JSON.stringify(W));
+}
+wkApply(WKD);
+const wkVar=(a,b)=>{const d=a-b;return `<span class="badge ${d>=0?'b-ok':'b-bad'}">${d>=0?'+':''}${d.toFixed(2)}%</span>`};
+const wkPend=w=>['SD','IR','MAT'].reduce((a,k)=>a+((w.sub&&w.sub[k]&&w.sub[k][1])||0),0);
+function wkHome(){
+  const W=WKD;if(!W||!W.project)return '';const p=W.project;
+  const rows=W.schools.map(w=>`<tr><td>${esc(w.n)}</td><td>${w.planned.toFixed(2)}%</td><td>${w.actual.toFixed(2)}%</td><td>${wkVar(w.actual,w.planned)}</td><td class="mo val-box">${w.invoiced.toFixed(2)}%</td><td>${w.mp[0]} / ${w.mp[1]}</td><td>${wkPend(w)}</td></tr>`).join('');
+  const sevCls=x=>x==='High'?'b-bad':(x==='Medium'?'b-wa':'b-ok');
+  return `<h2>📅 التقرير الأسبوعي رقم ${p.week}</h2>
+  <div class="mu">تاريخ التقرير ${esc(p.date)} • تاريخ القطع ${esc(p.cutoff)} • بدء المشروع ${esc(p.start)} • التسليم ${esc(p.handover)}</div>
+  <div class="g" style="margin-top:8px">${kpi('المخطط',p.planned.toFixed(2)+'%')}${kpi('الفعلي',p.actual.toFixed(2)+'%','أعلى من المخطط بـ '+(p.actual-p.planned).toFixed(2)+'%')}${kpi('المفوتر',p.invoiced.toFixed(2)+'%','','mo val-box')}${kpi('SPI',String(p.spi))}${kpi('المدة المنقضية',p.elapsed+'%','متبقي '+(100-p.elapsed)+'%')}${kpi('القوى العاملة (مخطط/فعلي)',p.mp[0]+' / '+p.mp[1])}${kpi('المعدات (مخطط/فعلي)',p.eq[0]+' / '+p.eq[1])}${kpi('ساعات العمل الآمنة',f(p.safeMH))}${kpi('التدفق النقدي (مليون)',`${p.cash.earned} مكتسب`,`مخطط ${p.cash.planned} • مفوتر ${p.cash.invoiced}`,'mo val-box')}</div>
+  <div class="c" style="margin-top:10px;overflow-x:auto"><table class="pm-tbl"><tr><th>المدرسة</th><th>مخطط</th><th>فعلي</th><th>الفرق</th><th class="mo val-box">مفوتر</th><th>عمالة (م/ف)</th><th>Submittals قيد المراجعة</th></tr>${rows}</table></div>
+  <div class="g" style="margin-top:10px">
+   <div class="c"><b>⚠️ القضايا الحرجة</b>${(W.issues||[]).map(x=>`<div class="t"><div class="row"><span>${esc(x.t)}</span><span class="badge ${x.s==='Open'?'b-bad':'b-ok'}">${esc(x.s)}</span></div><div class="mu">المطلوب: ${esc(x.a)} • المسؤول: ${esc(x.o)}</div></div>`).join('')}</div>
+   <div class="c"><b>🎯 سجل المخاطر</b>${(W.risks||[]).map(x=>`<div class="t"><div class="row"><span>${esc(x.t)}</span><span class="badge ${sevCls(x.sev)}">${esc(x.sev)} (${x.sc})</span></div><div class="mu">المالك: ${esc(x.o)} • نهاية المعالجة: ${esc(x.end)}</div></div>`).join('')}</div>
+  </div>
+  ${activeRole==='pm'?`<div class="c np" style="margin-top:10px"><b>⬆️ استيراد تقرير أسبوعي جديد (JSON)</b><div class="mu">الصق بيانات التقرير الأسبوعي الجديد (بنفس بنية التقرير الحالي، برقم أسبوع أكبر) ثم اضغط استيراد.</div><textarea id="wk_json" class="rep-note" placeholder='{"project":{"week":60,...},"schools":[...]}'></textarea><div class="ed"><button data-a="wk_import">استيراد</button></div></div>`:''}`;
+}
+function wkSchool(s){
+  const w=s.wk;if(!w)return '';
+  const sb=w.sub||{},nm={SD:'Shop Drawings',IR:'IR',RFI:'RFI',MAT:'Material Submittal'};
+  const subRows=Object.keys(nm).filter(k=>sb[k]).map(k=>`<tr><td>${nm[k]}</td>${sb[k].map(v=>`<td>${v||'-'}</td>`).join('')}</tr>`).join('');
+  return `<div class="c" style="margin-top:10px"><div class="row"><b>📅 تقرير الأسبوع ${w.week}</b><span class="mu">مخطط ${w.planned.toFixed(2)}% • فعلي ${w.actual.toFixed(2)}% ${wkVar(w.actual,w.planned)}<span class="mo val-box"> • مفوتر ${w.invoiced.toFixed(2)}%</span></span></div>
+  <div class="g" style="margin-top:8px">${kpi('العمالة الأسبوعية (مخطط/فعلي)',w.mp[0]+' / '+w.mp[1])}${kpi('Submittals قيد المراجعة',String(wkPend(w)))}</div>
+  <div style="overflow-x:auto"><table class="pm-tbl"><tr><th>النوع</th><th>مقدّم</th><th>قيد المراجعة</th><th>معتمد</th><th>ملغى</th></tr>${subRows}</table></div>
+  ${(w.open&&w.open.length)?`<div class="pm-locked-notice" style="margin-top:8px"><b>بنود غير مكتملة:</b><ul class="mini-list">${w.open.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div style="margin-top:8px"><b>🗓 خطة الأسبوعين القادمين</b><ul class="mini-list">${(w.look||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="mo val-box" style="margin-top:8px;overflow-x:auto"><b>🧾 المستخلصات (${(w.invoices||[]).length})</b><table class="pm-tbl"><tr>${(w.invoices||[]).map((v,i)=>`<th>#${i+1}</th>`).join('')}</tr><tr>${(w.invoices||[]).map(v=>`<td>${f(v)}</td>`).join('')}</tr></table></div></div>`;
+}
+/*WK_END*/
+window.__kvChanged=function(){
+  clearTimeout(window.__kvT);
+  window.__kvT=setTimeout(()=>{
+    const ae=document.activeElement;
+    if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){window.__kvChanged();return}
+    const ld=(k,ok)=>{try{const n=JSON.parse(getLS(k));return ok(n)?n:null}catch(e){return null}};
+    let n;
+    if(n=ld(K,a=>Array.isArray(a)&&a.length))S=n;
+    if(n=ld(TK,Array.isArray))WT=n;
+    if(n=ld(NK,Array.isArray))NOTIFS=n;
+    if(n=ld(TRK_KEY,Array.isArray))TRK=n;
+    if(n=ld(WK_KEY,w=>w&&w.project&&w.project.week>WKD.project.week)){WKD=n;wkApply(WKD)}
+    draw();
+  },window.__kvT&&0||900);
+};
+const RK='schools5_school_reports_v24';
+const NK='schools5_pm_notifs_v30';
+let NOTIFS;try{NOTIFS=JSON.parse(getLS(NK))}catch(e){}
+if(!Array.isArray(NOTIFS))NOTIFS=[];
+const saveNOTIFS=()=>setLS(NK,JSON.stringify(NOTIFS));
+const TRK_KEY='schools5_daily_tracking_v1';
+let TRK;try{TRK=JSON.parse(getLS(TRK_KEY))}catch(e){}
+if(!Array.isArray(TRK))TRK=[];
+const saveTRK=()=>setLS(TRK_KEY,JSON.stringify(TRK));
+let showTrkDrawer=false;
+function getScopedTRK(){
+  if(activeRole==='pm') return TRK;
+  if(activeRole==='eng' && activeSchoolIdx!==null && S[activeSchoolIdx]){
+    const sn=S[activeSchoolIdx].n;
+    return TRK.filter(x=>x.school===sn && (x.disc==='مدني'||x.disc==='معماري'||x.disc==='ALL'||!x.disc));
+  }
+  if(activeRole==='dept' && activeDept && DEPT_META[activeDept]){
+    const dm=DEPT_META[activeDept];
+    if(dm.disc==='ALL') return TRK;
+    return TRK.filter(x=>x.disc===dm.disc || x.disc==='ALL');
+  }
+  return [];
+}
+function pushNotif(school, msg, kind='info'){
+  NOTIFS.unshift({id:'n_'+Date.now()+'_'+Math.random().toString(36).slice(2,6), school, msg, kind, ts:new Date().toLocaleString('ar-SA'), read:false});
+  if(NOTIFS.length>120)NOTIFS=NOTIFS.slice(0,120);
+  saveNOTIFS();
+}
+let RN;try{RN=JSON.parse(getLS(RK))}catch(e){}
+if(!RN||typeof RN!=='object')RN={};
+const saveRN=()=>setLS(RK,JSON.stringify(RN));
+let C={kpi:1,money:1,perf:1,run:1,new:1,done:1,edit:1,team:1,sch:[1,1,1,1,1]};
+try{const x=JSON.parse(getLS(CK));if(x&&x.sch)C=Object.assign(C,x)}catch(e){}
+const sv=()=>setLS(CK,JSON.stringify(C));
+
+let sel=null,rs=false,fDisc='ALL',fZone='ALL',fStatus='ALL',showVal=true,q='',openSubs={},showTaskDrawer=false,showReportDrawer=false,reportSchoolIdx=0,op=false;
+let printEngKey='ALL', filterSchool='ALL', filterEngKey='ALL', showAnalytics=true, printMode='eng';
+
+const MAP={kpi:'sk',money:'mo',perf:'pf',run:'kr',new:'kn',done:'kd',edit:'ee',team:'tm'};
+const LB={kpi:'الملخص العام',money:'التكلفة والمستخلصات',perf:'رسم أداء المهندس',run:'الأنشطة الجارية',new:'أنشطة لم تبدأ',done:'أنشطة منتهية',edit:'أدوات التعديل والإضافة',team:'فريق المهندسين'};
+const f=n=>Math.round(n).toLocaleString('en-US');
+const doneCnt=s=>Array.isArray(s.t)?s.t.filter(t=>(t.p||0)>=100).length:0;
+const pc=s=>(s && s.manualP!==null && s.manualP!==undefined && s.manualP!=='')?Math.min(100,Math.max(0,Number(s.manualP))):((Array.isArray(s.t)&&s.t.length)?(doneCnt(s)/s.t.length)*100:0);
+const pp=s=>s.b?Math.min(100,s.pd/s.b*100):0;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bar=(p,c='')=>`<div class="bar ${c}"><i style="width:${p}%"></i></div>`;
+const kpi=(l,v,s,m)=>`<div class="c k ${m||''}"><span class="mu">${l}</span><b>${v}</b><span class="mu">${s||''}</span></div>`;
+const norm=s=>String(s).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const tKey=(i,j,m=null)=>m===null?`s${i}|t${j}`:`s${i}|t${j}|m${m}`;
+const isChecked=(i,j,m=null)=>WT.some(x=>x.k===tKey(i,j,m));
+
+function resolveEngForDisc(schoolObj, disc){
+  const roleKey=DISC_ROLE[disc]||'pe';
+  const name=(schoolObj.m && schoolObj.m[roleKey]) || schoolObj.m.pe || 'غير محدد';
+  const roleLabel=ROLE_LABEL[roleKey] || 'مهندس';
+  return {roleKey, roleLabel, name, key:`${schoolObj.n}__${disc}__${name}`};
+}
+
+function getTaskStatus(it){
+  const today=ds(0);
+  const due=it.due||ds(7);
+  if(it.done){
+    const doneOn=it.doneDate||today;
+    return doneOn<=due?{code:'on_time',label:'منجز في الوقت',cls:'b-ok'}:{code:'late_done',label:'منجز متأخر',cls:'b-wa'};
+  }
+  if(due<today)return {code:'overdue',label:'متأخر عن الديدلاين',cls:'b-bad'};
+  if(due===today)return {code:'due_today',label:'مستحق اليوم',cls:'b-wa'};
+  return {code:'on_track',label:'ضمن الوقت',cls:'b-mu'};
+}
+
+function computeCompliance(items){
+  const total=items.length;
+  if(!total)return {total:0,done:0,onTime:0,lateDone:0,overdue:0,dueToday:0,onTrack:0,rate:0,doneRate:0};
+  let done=0,onTime=0,lateDone=0,overdue=0,dueToday=0,onTrack=0;
+  items.forEach(it=>{
+    const st=getTaskStatus(it);
+    if(it.done)done++;
+    if(st.code==='on_time')onTime++;
+    else if(st.code==='late_done')lateDone++;
+    else if(st.code==='overdue')overdue++;
+    else if(st.code==='due_today')dueToday++;
+    else onTrack++;
+  });
+  const denom=onTime+lateDone+overdue;
+  const rate=denom?Math.round((onTime/denom)*100):Math.round((done/total)*100);
+  return {total,done,onTime,lateDone,overdue,dueToday,onTrack,rate};
+}
+
+function getSubs(i,j){
+  const t=S[i].t[j];
+  if(!t.subs){
+    const raw=BOQ_SUBS[`${t.id}|${t.z}|${t.d}`]||[];
+    t.subs=raw.map(x=>({id:x[0],type:x[1]||'بند',u:x[2]||'LS',q:x[3]||1,v:x[4]||0,n:x[5],p:t.p||0}));
+  }
+  return t.subs;
+}
+
+function toggleTask(i,j,m=null){
+  const s=S[i],t=s&&s.t[j];if(!s||!t)return;
+  const k=tKey(i,j,m),idx=WT.findIndex(x=>x.k===k);
+  if(idx>=0){WT.splice(idx,1);saveWT();toast('تمت الإزالة من التاسك الأسبوعي');return;}
+  let title=t.n,code=t.id||'',unit=t.u||'',qty=t.q||'',p=t.p||0;
+  if(m!==null){const sb=getSubs(i,j)[m];if(!sb)return;title=sb.n;code=sb.id||'';unit=sb.u||'';qty=sb.q||'';p=sb.p||0;}
+  const engInfo=resolveEngForDisc(s,t.d);
+  WT.push({
+    k,si:i,school:s.n,zone:t.z,disc:t.d,
+    roleKey:engInfo.roleKey,roleLabel:engInfo.roleLabel,eng:engInfo.name,engKey:engInfo.key,
+    code,title,unit,qty,p,done:false,doneDate:null,due:ds(7),note:'',created:ds(0)
+  });
+  saveWT();
+  toast(`أُضيف إلى تاسك ${engInfo.name} (${t.d})`);
+}
+
+function groupTasksByEng(sourceList=WT){
+  const groups={};
+  sourceList.forEach((x,idx)=>{
+    const realIdx=WT.indexOf(x);
+    const key=x.engKey || `${x.school}__${x.disc}__${x.eng||'غير محدد'}`;
+    if(!groups[key]){
+      groups[key]={
+        key,
+        school:x.school,
+        disc:x.disc,
+        roleLabel:x.roleLabel||ROLE_LABEL[x.roleKey]||'مهندس',
+        eng:x.eng||'غير محدد',
+        items:[]
+      };
+    }
+    groups[key].items.push({...x,idx:realIdx>=0?realIdx:idx});
+  });
+  return Object.values(groups);
+}
+
+const filterBar=()=>{
+ const base=sel!==null?S[sel].t:BOQ_RAW.map(([id,z,d,u,q,v,n])=>({id,z,d,u,q,v,n,p:0}));
+ const kw=norm(q.trim());
+ const cnt=base.filter(t=>{
+   if(fDisc!=='ALL'&&t.d!==fDisc)return false;
+   if(fZone!=='ALL'&&t.z!==fZone)return false;
+   if(sel!==null&&fStatus==='run'&&!(t.p>0&&t.p<100))return false;
+   if(sel!==null&&fStatus==='new'&&t.p!==0)return false;
+   if(sel!==null&&fStatus==='done'&&t.p!==100)return false;
+   if(kw&&!norm(t.n).includes(kw)&&!norm(t.id).includes(kw)&&!norm(t.z).includes(kw)&&!norm(t.d).includes(kw))return false;
+   return true;
+ }).length;
+ return `<div class="c np ed" style="margin-bottom:12px">
+  <label>التخصص <select data-a="fdisc"><option value="ALL">الكل</option>${['مدني','معماري','ميكانيكا','كهرباء'].map(x=>`<option value="${x}" ${fDisc===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  <label>الموقع <select data-a="fzone"><option value="ALL">الكل</option>${['موقع عام','مبنى رئيسي','غرف خدمات وخزانات'].map(x=>`<option value="${x}" ${fZone===x?'selected':''}>${x}</option>`).join('')}</select></label>
+  ${sel!==null?`<label>الحالة <select data-a="fstatus"><option value="ALL" ${fStatus==='ALL'?'selected':''}>الكل</option><option value="run" ${fStatus==='run'?'selected':''}>جارية</option><option value="new" ${fStatus==='new'?'selected':''}>لم تبدأ</option><option value="done" ${fStatus==='done'?'selected':''}>منتهية</option></select></label>`:''}
+  ${activeRole==='pm'?`<label class="fl" style="margin:0"><input type="checkbox" data-a="tval" ${showVal?'checked':''}> إظهار القيمة</label>`:''}
+  <span class="pill">المطابق: <b>${cnt}</b> / ${base.length}</span>
+  <button class="l" data-a="freset">إعادة ضبط الفلاتر</button>
+ </div>`;
+};
+
+function home(){
+ const V=S.filter((s,i)=>C.sch[i]),B=V.reduce((a,s)=>a+s.b,0),P=V.reduce((a,s)=>a+s.pd,0),O=V.length?V.reduce((a,s)=>a+pc(s),0)/V.length:0;
+ const comp=computeCompliance(WT);
+ return `<h1>لوحة متابعة مشروع 5 مدارس طفولة مبكرة</h1>
+ <div class="mu">تم اختصار المقايسة إلى <b>${BOQ_RAW.length} بنداً رئيسياً</b> منظماً مع إضافة <b>بنود فرعية شاملة لكل بند رئيسي</b>، وتحديث تلقائي لنسبة الإنجاز.</div>
+ <h2 class="sk">ملخص المشروع</h2>
+ <div class="g sk">${kpi('إجمالي التكلفة',f(B)+' ر.س','','mo val-box')}${kpi('المستخلصات المصروفة',f(P)+' ر.س',(B?(P/B*100).toFixed(0):0)+'% من التكلفة','mo val-box')}${kpi('المتبقي',f(B-P)+' ر.س','','mo val-box')}${kpi('الالتزام بالديدلاين',comp.rate+'%',`${comp.onTime} في الوقت | ${comp.overdue} متأخر`)}</div>
+ <div class="sk" style="margin-top:10px">${bar(O)}</div>
+ ${wkHome()}
+ <h2>المدارس ومهندسوها</h2>
+ <div class="g">${S.map((s,i)=>{if(!C.sch[i])return '';const a=pc(s),b=pp(s);const sTasks=WT.filter(x=>x.school===s.n);const sc=computeCompliance(sTasks);return `<div class="c s" data-a="open" data-i="${i}">
+ <h3>${esc(s.n)} <span class="pill">${s.t.length} بند</span></h3>
+ <div class="mu tm" style="margin:-4px 0 8px">مدني/معماري: <b>${esc(s.m.pe)}</b> | كهرباء: <b>${esc(s.m.el)}</b> | ميكانيكا: <b>${esc(s.m.me)}</b></div>
+ <div class="row"><span>الإنجاز الفعلي (${doneCnt(s)}/${s.t.length})</span><b>${a.toFixed(0)}%</b></div>${bar(a)}
+ <div class="row" style="margin-bottom:4px"><span>الالتزام بالديدلاين (${sTasks.length} تاسك)</span><span class="badge ${sc.overdue?'b-bad':(sTasks.length?'b-ok':'b-mu')}">${sTasks.length?sc.rate+'%':'لا يوجد'}</span></div>
+ <div class="mo val-box"><div class="row"><span>المستخلصات المصروفة</span><b>${b.toFixed(0)}%</b></div>${bar(b,'pd')}</div>
+ <div class="row mu mo val-box"><span>التكلفة ${f(s.b)}</span><span>المصروف ${f(s.pd)}</span></div></div>`}).join('')}</div>
+ <p class="mu" style="margin-top:18px"><button class="l" data-a="reset">${rs?'تأكيد: إعادة الضبط للبيانات الافتراضية؟':'إعادة الضبط للبيانات الافتراضية'}</button></p>`;
+}
+
+function tl(s,i,flt,title,k){
+ const kw=norm(q.trim());
+ const L=s.t.map((t,j)=>({t,j})).filter(({t})=>{
+   if(fDisc!=='ALL'&&t.d!==fDisc)return false;
+   if(fZone!=='ALL'&&t.z!==fZone)return false;
+   if(fStatus==='run'&&!(t.p>0&&t.p<100))return false;
+   if(fStatus==='new'&&t.p!==0)return false;
+   if(fStatus==='done'&&t.p!==100)return false;
+   if(kw&&!norm(t.n).includes(kw)&&!norm(t.id).includes(kw)&&!norm(t.z).includes(kw)&&!norm(t.d).includes(kw))return false;
+   return flt(t);
+ });
+ if(!L.length)return '';
+ return `<h2 class="${k}">${title} (${L.length})</h2><div class="c ${k}">${L.map(({t,j})=>{
+  const sk=`${i}_${j}`,isOpen=!!openSubs[sk],subs=getSubs(i,j),engInfo=resolveEngForDisc(s,t.d);
+  const subHtml=isOpen?`<div class="sub-wrap">
+    <div class="mu" style="margin-bottom:6px">البنود الفرعية (${subs.length}) — أي تعديل هنا يحدث متوسط البند الرئيسي تلقائياً:</div>
+    ${subs.map((sb,m)=>`<div class="sub-row">
+      <span>${activeRole==='pm'?`<input type="checkbox" class="chk" ${isChecked(i,j,m)?'checked':''} data-a="chk" data-i="${i}" data-j="${j}" data-m="${m}">`:''} <span class="pill">#${esc(sb.id||'SUB')}</span> <b>${esc(sb.n)}</b> <span class="mu">(${esc(sb.u||'LS')})</span></span>
+      <span style="display:flex;gap:6px;align-items:center">
+        <input class="p" type="number" min="0" max="100" value="${sb.p}" data-a="sp" data-i="${i}" data-j="${j}" data-m="${m}"> %
+        <button class="t-mini" data-a="sren" data-i="${i}" data-j="${j}" data-m="${m}">إعادة صياغة</button>
+        <button class="x" data-a="sdel" data-i="${i}" data-j="${j}" data-m="${m}">×</button>
+      </span>
+    </div>`).join('')}
+    <div class="sub-add">
+      <input id="sn_${i}_${j}" placeholder="إضافة بند فرعي جديد..." style="flex:1;min-width:180px">
+      <input id="su_${i}_${j}" placeholder="الوحدة" style="width:72px">
+      <input id="sq_${i}_${j}" type="number" placeholder="الكمية" style="width:82px">
+      <button class="t-mini" data-a="sadd" data-i="${i}" data-j="${j}">+ إضافة فرعي</button>
+    </div>
+  </div>`:'';
+  return `<div class="t"><div class="row">
+   <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+     ${activeRole==='pm'?`<input type="checkbox" class="chk" ${isChecked(i,j,null)?'checked':''} data-a="chk" data-i="${i}" data-j="${j}" title="إضافة لتاسك ${esc(engInfo.name)}">`:''}
+     <span class="act-btn" data-a="sub" data-i="${i}" data-j="${j}"><span class="pill">#${esc(t.id||j+1)}</span> <span class="pill">${esc(t.z)}</span> <span class="pill">${esc(t.d)}</span> <span class="pill">${esc(engInfo.name)}</span> <b>${esc(t.n)}</b> <span class="pill">${isOpen?'▾ إخفاء':'▸ فرعي'} (${subs.length})</span> <span class="val-box mu">| ${f(t.v)} ر.س</span></span>
+   </span>
+   <span style="display:flex;align-items:center;gap:6px">
+     <input class="p" type="number" min="0" max="100" value="${t.p}" data-a="tp" data-i="${i}" data-j="${j}"> %
+     <button class="t-mini" data-a="tren" data-i="${i}" data-j="${j}">إعادة صياغة</button>
+     <button class="x" data-a="del" data-i="${i}" data-j="${j}">×</button>
+   </span>
+  </div>${bar(t.p,t.p==100?'ok':'')}${subHtml}</div>`;
+ }).join('')}</div>`;
+}
+
+
+
+let schoolTab = 'items';
+let targetPctBySchool = {};
+let crewFactorBySchool = {};
+let ganttDiscBySchool = {};
+let ganttShowArrows = true;
+
+function buildActivityCPM(s, sIdx){
+  // Supports FS, SS, FF, SF with per-activity/edge lag
+  const relMeta = {
+    FS: 'نهاية ← بداية (الأكثر صرامة)',
+    SS: 'بداية ← بداية (تداخل متوازٍ)',
+    FF: 'نهاية ← نهاية (ربط الإغلاق)',
+    SF: 'بداية ← نهاية (إيقاف بعد بدء البديل)'
+  };
+  const actualAvg = pc(s);
+  const targetPct = Math.max(actualAvg, Math.min(100, Number(targetPctBySchool[sIdx] ?? 100)));
+  const crewFactor = Math.max(0.5, Math.min(2.5, Number(crewFactorBySchool[sIdx] ?? 1.0)));
+  const deltaPct = Math.max(0, targetPct - actualAvg);
+
+  // Realistic execution durations (days) for 5-school early childhood construction
+  const defs = [
+    {id:'A01', code:'SR-CV-ERTH', name:'حفر وإحلال ومعالجة الخزانات وغرف الخدمات', zone:'غرف خدمات وخزانات', disc:'مدني', base:6, pred:[], type:'FS', lag:0},
+    {id:'A02', code:'SR-CV-CONC', name:'صب خرسانات الخزان الأرضي وغرفة المضخات', zone:'غرف خدمات وخزانات', disc:'مدني', base:10, pred:['A01'], type:'FS', lag:0},
+    {id:'A03', code:'SR-AR-WPR', name:'عزل بيتومين وممبرين وإيبوكسي داخلي للخزان', zone:'غرف خدمات وخزانات', disc:'معماري', base:8, pred:['A02'], type:'FS', lag:0},
+    {id:'A04', code:'SR-ME-FIRE', name:'تركيب مضخات الحريق (كهرباء/ديزل/Jockey) وخطوطها', zone:'غرف خدمات وخزانات', disc:'ميكانيكا', base:12, pred:['A02'], type:'SS', lag:3},
+    {id:'A05', code:'SR-EL-PNL', name:'لوحات DP-ER وتأريض غرف الخدمات', zone:'غرف خدمات وخزانات', disc:'كهرباء', base:8, pred:['A02'], type:'SS', lag:4},
+
+    {id:'A06', code:'MB-CV-CONC', name:'إغلاق الهيكل الخرساني والبلوك العازل للمبنى', zone:'مبنى رئيسي', disc:'مدني', base:14, pred:['A01'], type:'SS', lag:3},
+    {id:'A07', code:'MB-EL-CBL', name:'سحب كابلات الطاقة الرئيسية ولوحات SMDB/UPS', zone:'مبنى رئيسي', disc:'كهرباء', base:14, pred:['A06'], type:'FS', lag:0},
+    {id:'A08', code:'MB-ME-HVAC', name:'تمديد دكت SMACNA ووحدات DX-split وFAHU', zone:'مبنى رئيسي', disc:'ميكانيكا', base:16, pred:['A06'], type:'SS', lag:3},
+    {id:'A09', code:'MB-ME-FIRE', name:'شبكة رشاشات الحريق ومواسير Sch 40 واختبار الضغط', zone:'مبنى رئيسي', disc:'ميكانيكا', base:12, pred:['A06'], type:'SS', lag:4},
+    {id:'A10', code:'MB-EL-FA', name:'إنذار الحريق المعنون والتيار الخفيف والنداء العام', zone:'مبنى رئيسي', disc:'كهرباء', base:12, pred:['A07'], type:'SS', lag:4},
+    {id:'A11', code:'MB-AR-PNT', name:'اللياسة والجبس بورد والدهانات الداخلية والخارجية', zone:'مبنى رئيسي', disc:'معماري', base:18, pred:['A07','A08'], type:'FS', lag:0},
+    {id:'A11B', code:'MB-AR-CLG', name:'الأسقف المستعارة والبلاطات المعدنية (جبس بورد + ألمنيوم 600×600)', zone:'مبنى رئيسي', disc:'معماري', base:12, pred:['A07','A08'], type:'SS', lag:4},
+    {id:'A12', code:'MB-AR-FLR', name:'الأرضيات (جرانيت/بورسلين/فينيل) وتكسيات الحمامات', zone:'مبنى رئيسي', disc:'معماري', base:14, pred:['A11','A11B'], type:'SS', lag:5},
+    {id:'A13', code:'MB-AR-WIN', name:'الأبواب المقاومة للحريق والواجهات الزجاجية', zone:'مبنى رئيسي', disc:'معماري', base:10, pred:['A11','A11B'], type:'FF', lag:3},
+    {id:'A14', code:'MB-ME-LIFT', name:'تركيب ومعايرة المصعد والأدوات الصحية والبرادات', zone:'مبنى رئيسي', disc:'ميكانيكا', base:10, pred:['A12'], type:'FS', lag:0},
+
+    {id:'A15', code:'SW-MEP', name:'تمديد شبكات الحريق والمياه والصرف والإنارة الخارجية', zone:'موقع عام', disc:'كهرباء', base:12, pred:['A04','A07'], type:'FS', lag:0},
+    {id:'A16', code:'SW-PAVE', name:'الإنترلوك والأسفلت والطروفيات وزراعة الموقع العام', zone:'موقع عام', disc:'مدني', base:14, pred:['A13','A15'], type:'FS', lag:0},
+    {id:'A17', code:'SW-ARCH', name:'الأسوار والبوابات والمظلات وبروفايل الواجهات', zone:'موقع عام', disc:'معماري', base:9, pred:['A15'], type:'SS', lag:3},
+    {id:'A18', code:'TC-HO', name:'اختبارات التشغيل T&C والدفاع المدني والاستلام الابتدائي', zone:'موقع عام', disc:'ميكانيكا', base:8, pred:['A14','A16','A17'], type:'FS', lag:0}
+  ];
+
+  const items = s.t || [];
+  const acts = defs.map(d=>{
+    const exact = items.find(t=>t.id===d.code);
+    const fallback = items.filter(t=>t.z===d.zone && t.d===d.disc);
+    const actP = exact ? exact.p : (fallback.length ? fallback.reduce((a,t)=>a+t.p,0)/fallback.length : actualAvg);
+    const targetP = Math.max(Math.round(actP), Math.round(targetPct));
+    const remPct = Math.max(0, +(targetP - actP).toFixed(1));
+    const remFrac = remPct / 100;
+    // Realistic remaining duration: proportional to remaining fraction with minimum floor for active/partial work
+    let dur = 0;
+    if(remPct <= 0){ dur = 0; }
+    else {
+      const minFloor = remPct < 25 ? 2 : (remPct < 60 ? 3 : 4);
+      dur = Math.max(minFloor, Math.round((d.base * remFrac) / crewFactor));
+    }
+    const eng = resolveEngForDisc(s, d.disc).name;
+    return {...d, actualP:Math.round(actP), targetP, remPct, dur, eng, predIds:[...d.pred]};
+  });
+
+  const map = Object.fromEntries(acts.map(a=>[a.id,a]));
+  acts.forEach(a=>{
+    let es = 0;
+    a.predIds.forEach(pid=>{
+      const p = map[pid];
+      if(!p) return;
+      if(a.type==='SS') es = Math.max(es, p.es + a.lag);
+      else if(a.type==='FF') es = Math.max(es, (p.ef + a.lag) - a.dur);
+      else if(a.type==='SF') es = Math.max(es, (p.es + a.lag) - a.dur);
+      else es = Math.max(es, p.ef + a.lag);
+    });
+    a.es = Math.max(0, es);
+    a.ef = a.es + a.dur;
+  });
+
+  // Determine readiness status for each activity
+  acts.forEach(a=>{
+    if(a.remPct <= 0){ a.state = 'منجز'; a.stateCls = 'b-ok'; }
+    else {
+      const predsDone = a.predIds.every(pid => (map[pid]?.remPct ?? 0) <= 0 || (a.type==='SS' && (map[pid]?.actualP ?? 0) >= 35));
+      if(a.actualP > 0 && a.actualP < 100){ a.state = 'جاري'; a.stateCls = 'b-wa'; }
+      else if(predsDone){ a.state = 'متاح للبدء'; a.stateCls = 'b-ok'; }
+      else { a.state = 'مقيد'; a.stateCls = 'b-mu'; }
+    }
+  });
+
+  const totalDur = Math.max(...acts.map(a=>a.ef), 1);
+  const succs = {};
+  acts.forEach(a=>succs[a.id]=[]);
+  acts.forEach(a=>a.predIds.forEach(pid=>succs[pid]&&succs[pid].push(a.id)));
+
+  // Backward pass: respects each relationship type (FS/SS/FF/SF) and lag
+  acts.forEach(a=>{ a.lf = totalDur; });
+  [...acts].reverse().forEach(a=>{
+    a.ls = a.lf - a.dur;
+    a.float = Math.max(0, a.ls - a.es);
+    a.critical = (a.float === 0) && (a.remPct > 0 || a.id === 'A18');
+    a.predIds.forEach(pid=>{
+      const p = map[pid]; if(!p) return;
+      let bound;
+      if(a.type==='SS') bound = a.ls - a.lag + p.dur;        // p.LS <= a.LS - lag
+      else if(a.type==='FF') bound = a.lf - a.lag;            // p.LF <= a.LF - lag
+      else if(a.type==='SF') bound = a.lf - a.lag + p.dur;    // p.LS <= a.LF - lag
+      else bound = a.ls - a.lag;                              // FS: p.LF <= a.LS - lag
+      p.lf = Math.min(p.lf, bound);
+    });
+  });
+
+  const critActs = acts.filter(a=>a.critical);
+  const critPath = critActs.map(a=>a.id).join(' → ');
+  const reqDaily = totalDur > 0 ? +(deltaPct/totalDur).toFixed(2) : 0;
+
+  // Weekly tasks per engineer: prioritize active/ready activities first, then upcoming within 21 days
+  const byEng = {};
+  acts.filter(a=>a.remPct>0 && (a.state==='جاري' || a.state==='متاح للبدء' || a.es <= 21)).forEach(a=>{
+    const key = `${a.eng}__${a.disc}`;
+    if(!byEng[key]) byEng[key] = {eng:a.eng, disc:a.disc, school:s.n, tasks:[]};
+    byEng[key].tasks.push(a);
+  });
+  Object.values(byEng).forEach(g=>{
+    g.tasks.sort((x,y)=>(y.critical-x.critical)||((x.state==='جاري'?0:1)-(y.state==='جاري'?0:1))||(x.es-y.es));
+  });
+
+  return {actualAvg, targetPct, deltaPct, crewFactor, totalDur, finishDate:ds(totalDur), reqDaily, acts, critActs, critPath, byEng:Object.values(byEng)};
+}
+
+function extractWeeklyTasksFromGantt(sIdx){
+  const s = S[sIdx];
+  const cpm = buildActivityCPM(s, sIdx);
+  let added = 0;
+  cpm.byEng.forEach(grp=>{
+    grp.tasks.slice(0,3).forEach(a=>{
+      const k = `gantt_${sIdx}_${a.id}`;
+      if(WT.some(x=>x.k===k)) return;
+      const engInfo = resolveEngForDisc(s, a.disc);
+      WT.push({
+        k, si:sIdx, school:s.n, zone:a.zone, disc:a.disc,
+        roleKey:engInfo.roleKey, roleLabel:engInfo.roleLabel, eng:engInfo.name, engKey:engInfo.key,
+        code:a.code, title:`[${a.id}] ${a.name} (البدء يوم ${a.es+1} / مدة ${a.dur}ي)`,
+        unit:'ACT', qty:1, p:a.actualP, done:false, doneDate:null,
+        due:ds(Math.max(3, Math.min(14, a.ef))),
+        note:a.critical?'مسار حرج (Float=0)':'متابعة حسب العلاقة '+a.type,
+        created:ds(0)
+      });
+      added++;
+    });
+  });
+  saveWT();
+  toast(`تم استخراج ${added} مهمة أسبوعية لمهندسي ${s.n} من المسار الحرج وGantt`);
+}
+
+function cpmRel(rel){
+  // '-' / 'FS' -> FS ; 'SS+3d' -> SS lag 3 ; also supports FF+Nd / SF+Nd
+  const m = String(rel||'').match(/^(FS|SS|FF|SF)(?:\+(\d+)d?)?$/);
+  return m ? {type:m[1], lag:parseInt(m[2]||'0',10)} : {type:'FS', lag:0};
+}
+function buildSchoolCPM(s, sIdx){
+  const actualAvg = pc(s);
+  const targetPct = Math.max(actualAvg, Math.min(100, Number(targetPctBySchool[sIdx] ?? 100)));
+  const crewFactor = Math.max(0.5, Math.min(2.5, Number(crewFactorBySchool[sIdx] ?? 1.0)));
+  const deltaPct = Math.max(0, targetPct - actualAvg);
+
+  // Define core dependency network (CPM) across zones & disciplines (FS / SS)
+  const nodes = [
+    {id:'N1', code:'SR-CV', name:'حفر وخرسانات غرف الخدمات والخزانات', zone:'غرف خدمات وخزانات', disc:'مدني', baseDays:10, pred:[], rel:'-', p:0},
+    {id:'N2', code:'MB-CV', name:'إغلاق الهيكل والمباني بالعمارة الرئيسية', zone:'مبنى رئيسي', disc:'مدني', baseDays:12, pred:['N1'], rel:'SS+3d', p:0},
+    {id:'N3', code:'SR-MEP', name:'مضخات وحريق وكهرباء غرف الخدمات', zone:'غرف خدمات وخزانات', disc:'ميكانيكا', baseDays:12, pred:['N1'], rel:'FS', p:0},
+    {id:'N4', code:'MB-EL', name:'كابلات ولوحات وإنارة وإنذار حريق المبنى', zone:'مبنى رئيسي', disc:'كهرباء', baseDays:18, pred:['N2'], rel:'FS', p:0},
+    {id:'N5', code:'MB-ME', name:'تكييف HVAC ومصعد ومياه وصرف المبنى', zone:'مبنى رئيسي', disc:'ميكانيكا', baseDays:17, pred:['N2'], rel:'SS+2d', p:0},
+    {id:'N6', code:'MB-AR', name:'لياسة ودهانات وأرضيات وأبواب وواجهات', zone:'مبنى رئيسي', disc:'معماري', baseDays:16, pred:['N4','N5'], rel:'FS', p:0},
+    {id:'N7', code:'SW-MEP', name:'شبكات الحريق والمياه والصرف والإنارة الخارجية', zone:'موقع عام', disc:'كهرباء', baseDays:11, pred:['N3','N4'], rel:'FS', p:0},
+    {id:'N8', code:'SW-CV', name:'رصف وإنترلوك وأسفلت وزراعة الموقع العام', zone:'موقع عام', disc:'مدني', baseDays:10, pred:['N6','N7'], rel:'FS', p:0},
+    {id:'N9', code:'TC-HO', name:'اختبارات التشغيل T&C والدفاع المدني والاستلام', zone:'موقع عام', disc:'ميكانيكا', baseDays:7, pred:['N8'], rel:'FS', p:0}
+  ];
+
+  // Map actual school BOQ progress into CPM nodes
+  nodes.forEach(n=>{
+    const matching = (s.t||[]).filter(t=>t.z===n.zone && (t.d===n.disc || (n.id==='N3'&&t.d==='كهرباء')));
+    const avgNodeP = matching.length ? (matching.reduce((a,t)=>a+t.p,0)/matching.length) : actualAvg;
+    // Scale remaining effort by how much of the user's target% gap remains
+    const gapRatio = deltaPct > 0 ? Math.min(1, (targetPct - avgNodeP) / Math.max(1, 100 - avgNodeP)) : 0;
+    const effRem = avgNodeP >= targetPct ? 0 : Math.max(0.15, ((100 - avgNodeP)/100) * (0.35 + 0.65*gapRatio));
+    n.actualP = Math.round(avgNodeP);
+    n.targetP = Math.max(n.actualP, Math.round(targetPct));
+    n.remPct = Math.max(0, +(n.targetP - n.actualP).toFixed(1));
+    n.dur = avgNodeP >= targetPct ? 1 : Math.max(1, Math.round((n.baseDays * effRem) / crewFactor));
+    n.eng = resolveEngForDisc(s, n.disc).name;
+  });
+
+  // Forward pass (ES, EF)
+  const map = Object.fromEntries(nodes.map(n=>[n.id,n]));
+  nodes.forEach(n=>{
+    let es = 0;
+    const rt = cpmRel(n.rel);
+    n.pred.forEach(pid=>{
+      const p = map[pid];
+      if(rt.type==='SS') es = Math.max(es, p.es + rt.lag);
+      else if(rt.type==='FF') es = Math.max(es, p.ef + rt.lag - n.dur);
+      else if(rt.type==='SF') es = Math.max(es, p.es + rt.lag - n.dur);
+      else es = Math.max(es, p.ef + rt.lag);
+    });
+    n.es = Math.max(0, es);
+    n.ef = n.es + n.dur;
+  });
+
+  const projectDur = Math.max(...nodes.map(n=>n.ef));
+  // Backward pass (LS, LF, Float)
+  const succs = {};
+  nodes.forEach(n=>{ succs[n.id]=[]; });
+  nodes.forEach(n=>n.pred.forEach(pid=>succs[pid].push(n.id)));
+
+  nodes.forEach(n=>{ n.lf = projectDur; });
+  [...nodes].reverse().forEach(n=>{
+    n.ls = n.lf - n.dur;
+    n.float = Math.max(0, n.ls - n.es);
+    n.critical = (n.float === 0) && (n.remPct > 0 || n.id === 'N9');
+    const rt = cpmRel(n.rel);
+    n.pred.forEach(pid=>{
+      const p = map[pid];
+      let bound;
+      if(rt.type==='SS') bound = n.ls - rt.lag + p.dur;
+      else if(rt.type==='FF') bound = n.lf - rt.lag;
+      else if(rt.type==='SF') bound = n.lf - rt.lag + p.dur;
+      else bound = n.ls - rt.lag;
+      p.lf = Math.min(p.lf, bound);
+    });
+  });
+
+  const critNodes = nodes.filter(n=>n.critical);
+  const critPathStr = critNodes.map(n=>n.code).join(' → ');
+  const finishDate = ds(projectDur);
+  const reqPacePerDay = projectDur > 0 ? +(deltaPct / projectDur).toFixed(2) : 0;
+
+  return {actualAvg, targetPct, deltaPct, crewFactor, projectDur, finishDate, reqPacePerDay, nodes, critNodes, critPathStr};
+}
+
+let ganttExpandedSubs = {};
+let ganttShowAllSubs = false;
+const GRK = 'schools5_gantt_notes_v24';
+let ganttNotes = {};
+try{ganttNotes = JSON.parse(getLS(GRK))||{};}catch(e){ganttNotes={};}
+const saveGanttNotes = ()=>setLS(GRK, JSON.stringify(ganttNotes));
+
+function getSubActsForDef(s, sIdx, d){
+  const matchingItems = (s.t||[]).filter(t => t.id === d.code || (t.z === d.zone && t.d === d.disc));
+  const subRows = [];
+  matchingItems.forEach((t, j)=>{
+    const origIdx = s.t.indexOf(t);
+    const subs = getSubs(sIdx, origIdx) || [];
+    subs.forEach((sb, m)=>{
+      subRows.push({
+        parentId: d.id,
+        code: sb.id || 'SUB',
+        name: sb.n,
+        unit: sb.u || 'LS',
+        qty: sb.q || 1,
+        p: Math.round(sb.p ?? t.p ?? 0),
+        eng: resolveEngForDisc(s, d.disc).name,
+        disc: d.disc
+      });
+    });
+  });
+  return subRows;
+}
+
+function renderSchoolGanttTab(s, sIdx){
+  const cpm = buildActivityCPM(s, sIdx);
+  const totalDays = Math.max(14, cpm.totalDur);
+  const rowH = 44;
+
+  return `<div class="c" style="margin-top:10px">
+    <div class="row"><b>📊 Gantt Chart التفصيلي (الأنشطة الرئيسية + الأنشطة الفرعية)</b><span class="badge b-bad">المسار الحرج: ${esc(cpm.critPath||'لا يوجد')}</span></div>
+    <div class="ed" style="margin-top:10px">
+      <label>النسبة المستهدفة للإنجاز % <input type="number" min="${Math.ceil(cpm.actualAvg)}" max="100" value="${cpm.targetPct}" data-a="g_target" data-i="${sIdx}" style="width:82px"></label>
+      <label>معامل تكثيف الفرق <select data-a="g_crew" data-i="${sIdx}"><option value="0.75" ${cpm.crewFactor===0.75?'selected':''}>0.75×</option><option value="1" ${cpm.crewFactor===1?'selected':''}>1.0×</option><option value="1.25" ${cpm.crewFactor===1.25?'selected':''}>1.25×</option><option value="1.5" ${cpm.crewFactor===1.5?'selected':''}>1.5×</option></select></label>
+      <label>تخصص الجدول <select data-a="g_disc" data-i="${sIdx}"><option value="ALL" ${(ganttDiscBySchool[sIdx]||'ALL')==='ALL'?'selected':''}>كل التخصصات</option>${['مدني','معماري','ميكانيكا','كهرباء'].map(d=>`<option value="${d}" ${(ganttDiscBySchool[sIdx]||'ALL')===d?'selected':''}>${d}</option>`).join('')}</select></label>
+      <button class="l" data-a="g_reset_sim" data-i="${sIdx}">إعادة ضبط السيناريو</button>
+      <button class="l" data-a="g_toggle_arrows">${ganttShowArrows?'إخفاء الأسهم (FS/SS/FF)':'إظهار الأسهم (FS/SS/FF)'}</button>
+      <button class="l" data-a="g_toggle_all_subs">${ganttShowAllSubs?'طي كل الفرعي':'إظهار كل الأنشطة الفرعية'}</button>
+      <button data-a="g_extract_wt" data-i="${sIdx}">⚡ استنتاج التاسك الأسبوعي لكل مهندس</button>
+      <button class="l" data-a="cp_xlsx" data-i="${sIdx}">📊 تصدير Excel</button>
+      <button data-a="g_pdf" data-i="${sIdx}">📄 تصدير PDF (بريمافيرا)</button>
+    </div>
+    <div class="eng-extract-box" style="margin-top:10px">
+      <div class="row"><b>🧪 محاكاة السيناريوهات (النسبة المستهدفة × معامل التكثيف)</b><span class="mu">أساس: ${ds(0)}</span></div>
+      <div class="gantt-wrap" style="margin-top:8px">
+        <table class="gantt-tbl" style="min-width:720px">
+          <thead><tr><th>السيناريو</th><th>الهدف %</th><th>التكثيف</th><th>الفجوة</th><th>المدة (CPM)</th><th>الانتهاء</th><th>المعدل/يوم</th><th>المسار الحرج</th></tr></thead>
+          <tbody>
+            ${[[85,1],[90,1],[100,1],[100,1.25],[100,1.5]].map(([tPct,cFac],idx)=>{
+              const prevT=targetPctBySchool[sIdx], prevC=crewFactorBySchool[sIdx];
+              targetPctBySchool[sIdx]=tPct; crewFactorBySchool[sIdx]=cFac;
+              const sim=buildActivityCPM(s,sIdx);
+              targetPctBySchool[sIdx]=prevT; crewFactorBySchool[sIdx]=prevC;
+              const isCur=(Math.round(cpm.targetPct)===tPct && Math.abs(cpm.crewFactor-cFac)<0.01);
+              return `<tr style="cursor:pointer;${isCur?'background:color-mix(in srgb,var(--bad) 12%,transparent);font-weight:bold':''}" data-a="g_apply_sim" data-i="${sIdx}" data-tpct="${tPct}" data-cfac="${cFac}" title="اضغط لتطبيق هذا السيناريو على الجدول الزمني">
+                <td>سيناريو ${idx+1}</td><td>${tPct}%</td><td>${cFac}×</td><td>+${sim.deltaPct.toFixed(1)}%</td>
+                <td><b>${sim.totalDur}ي</b></td><td>${sim.finishDate}</td><td>${sim.reqDaily}%</td>
+                <td><span class="g-link">${esc(sim.critPath||'لا يوجد')}</span></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="cpm-grid">
+      <div class="cpm-card"><span class="mu">الإنجاز الحالي</span><b>${cpm.actualAvg.toFixed(1)}%</b><span class="mu">الهدف: ${cpm.targetPct}%</span></div>
+      <div class="cpm-card"><span class="mu">المطلوب إنجازه</span><b>+${cpm.deltaPct.toFixed(1)}%</b><span class="mu">معدل مطلوب: ${cpm.reqDaily}%/يوم</span></div>
+      <div class="cpm-card"><span class="mu">المدة اللازمة (CPM)</span><b>${cpm.totalDur} يوم</b><span class="mu">انتهاء: ${cpm.finishDate}</span></div>
+      <div class="cpm-card"><span class="mu">الأنشطة الحرجة</span><b>${cpm.critActs.length}</b><span class="mu">من 19 نشاطاً</span></div>
+    </div>
+    <div class="gantt-wrap">
+      <div class="row" style="margin-bottom:6px;font-size:11px">
+        <span class="mu"><b>مخرج بريمافيرا (Primavera CPM):</b> أسهم الربط توضح العلاقات المنطقية بين الأنشطة الظاهرة</span>
+        <span style="display:flex;gap:10px;flex-wrap:wrap">
+          <span><i style="display:inline-block;width:12px;height:3px;background:#c0392b;vertical-align:middle"></i> FS (نهاية←بداية / حرج)</span>
+          <span><i style="display:inline-block;width:12px;height:3px;background:#1f5fbf;vertical-align:middle"></i> SS (بداية←بداية)</span>
+          <span><i style="display:inline-block;width:12px;height:3px;background:#d9822b;vertical-align:middle"></i> FF (نهاية←نهاية)</span>
+        </span>
+      </div>
+      <div class="g-stage-wrap" id="gantt_stage_${sIdx}">
+      <table class="gantt-tbl" id="gantt_tbl_${sIdx}">
+        <thead><tr><th style="width:74px">النشاط</th><th style="width:285px">النشاط الرئيسي / الفرعي / المهندس</th><th style="width:82px">المتبقي</th><th style="width:98px">العلاقة</th><th style="width:52px">المدة</th><th style="width:52px">فائض</th><th style="width:210px">تقرير النشاط / ملاحظات</th><th style="min-width:380px">مخطط Gantt (اليوم 1 ← ${totalDays})</th></tr></thead>
+        <tbody>
+          ${cpm.acts.filter(a=>(ganttDiscBySchool[sIdx]||'ALL')==='ALL'||a.disc===ganttDiscBySchool[sIdx]).map(a=>{
+            const left=(a.es/totalDays)*100, width=Math.max(3.5,(a.dur/totalDays)*100);
+            const cls=a.remPct===0?'done':(a.critical?'crit':'norm');
+            const subs=getSubActsForDef(s, sIdx, a);
+            const key=`${sIdx}_${a.id}`;
+            const isExp = ganttShowAllSubs || !!ganttExpandedSubs[key];
+            const mainRow = `<tr style="height:${rowH}px;background:var(--card)">
+              <td><b>${esc(a.id)}</b><div class="act-meta">${esc(a.code)}</div><span class="badge ${a.stateCls}" style="margin-top:2px;display:inline-block">${a.state}</span></td>
+              <td><span class="act-btn" data-a="g_sub" data-gid="${esc(a.id)}" data-i="${sIdx}"><b>${esc(a.name)}</b> <span class="pill">${isExp?'▾':'▸'} ${subs.length} فرعي</span></span><div class="act-meta">${esc(a.eng)} • ${esc(a.disc)}</div></td>
+              <td><b>${a.remPct}%</b><div class="act-meta">${a.actualP}%→${a.targetP}%</div></td>
+              <td><span class="g-link">${esc(a.predIds.join(',')||'-')} (${a.type}${a.lag?'+'+a.lag:''})</span></td>
+              <td style="text-align:center">${a.dur}ي</td>
+              <td style="text-align:center">${a.float}ي</td>
+              <td><input type="text" placeholder="تقرير / معوقات / اعتماد..." value="${esc(ganttNotes[sIdx+'_'+a.id]||'')}" data-a="g_note" data-i="${sIdx}" data-gid="${esc(a.id)}" style="width:100%;font-size:11px;padding:4px 6px"></td>
+              <td><div class="g-bar-track"><div class="g-bar ${cls}" data-gid="${esc(a.id)}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%">${a.id} (${a.es+1}-${a.ef})</div></div></td>
+            </tr>`;
+            if(!isExp || !subs.length) return mainRow;
+            const subRowsHtml = subs.map((sb, idx)=>{
+              const remFrac = Math.max(0, (100 - sb.p)/100);
+              const sDur = sb.p>=100 ? 0 : Math.max(1, Math.round((a.dur || 3) * (0.35 + 0.65*remFrac)));
+              const sLeft = (a.es/totalDays)*100;
+              const sWidth = sb.p>=100 ? 0 : Math.max(2.5, (sDur/totalDays)*100);
+              const sCls = sb.p>=100 ? 'done' : (a.critical ? 'crit' : 'norm');
+              return `<tr style="background:var(--in);font-size:11px">
+                <td style="padding-right:16px"><span class="pill">${esc(sb.code)}</span></td>
+                <td style="padding-right:16px">↳ ${esc(sb.name)} <span class="mu">(${esc(sb.unit)})</span></td>
+                <td><b>${100-sb.p}%</b><div class="act-meta">${sb.p}% منجز</div></td>
+                <td class="mu">تابع لـ ${esc(a.id)}</td>
+                <td style="text-align:center">${sDur}ي</td>
+                <td style="text-align:center">${a.float}ي</td>
+                <td><input type="text" placeholder="ملاحظة فرعية..." value="${esc(ganttNotes[sIdx+'_'+a.id+'_sub_'+idx]||'')}" data-a="g_note" data-i="${sIdx}" data-gid="${esc(a.id+'_sub_'+idx)}" style="width:100%;font-size:10px;padding:3px 5px"></td>
+                <td><div class="g-bar-track" style="height:14px">${sb.p<100?`<div class="g-bar ${sCls}" style="height:12px;top:1px;left:${sLeft.toFixed(1)}%;width:${sWidth.toFixed(1)}%">${sb.code} (${sb.p}%)</div>`:'<span class="mu" style="font-size:10px;padding-right:6px">منجز 100%</span>'}</div></td>
+              </tr>`;
+            }).join('');
+            return mainRow + subRowsHtml;
+          }).join('')}
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div class="eng-extract-box" style="margin-top:12px">
+      <div class="row"><b>🔴 ترتيب البنود الواقعة على المسار الحرج (${cpm.critActs.length} بنود)</b><span class="g-link">${esc(cpm.critPath||'لا يوجد')}</span></div>
+      <div class="gantt-wrap" style="margin-top:8px">
+        <table class="gantt-tbl" style="min-width:680px">
+          <thead><tr><th style="width:52px">الترتيب</th><th style="width:68px">الكود</th><th>البند</th><th style="width:92px">المتبقي</th><th style="width:60px">المدة</th><th style="width:110px">الفترة</th><th style="width:105px">العلاقة</th></tr></thead>
+          <tbody>
+            ${cpm.critActs.map((ca,k)=>`<tr>
+              <td style="text-align:center"><b>${k+1}</b></td>
+              <td><b>${esc(ca.id)}</b></td>
+              <td>${esc(ca.name)}</td>
+              <td>${ca.actualP}%→${ca.targetP}%</td>
+              <td style="text-align:center">${ca.dur}ي</td>
+              <td>يوم ${ca.es+1}–${ca.ef}</td>
+              <td><span class="g-link">${esc(ca.predIds.join(',')||'بداية')} (${ca.type}${ca.lag?'+'+ca.lag:''})</span></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="mu" style="margin-top:8px"><b>العلاقات المنطقية:</b> <b>FS</b> نهاية←بداية • <b>SS</b> بداية←بداية • <b>FF</b> نهاية←نهاية • <b>SF</b> بداية←نهاية (إيقاف بديل مؤقت بعد بدء الخط الجديد).</div>
+    </div>
+    <div class="eng-extract-box" style="margin-top:12px">
+      <div class="row"><b>📝 ملخص تقارير الأنشطة في الجدول الزمني</b><button class="t-mini" data-a="g_copy_rep" data-i="${sIdx}">نسخ التقرير</button></div>
+      <ul class="mini-list">
+        ${cpm.acts.filter(a=>ganttNotes[sIdx+'_'+a.id] && ganttNotes[sIdx+'_'+a.id].trim()).map(a=>`<li><b>[${esc(a.id)}] ${esc(a.name)}:</b> ${esc(ganttNotes[sIdx+'_'+a.id])}</li>`).join('') || '<li class="mu">لم تُسجّل ملاحظات في خانة التقرير بعد — اكتب في أي خانة داخل الجدول وسيتم حفظها تلقائياً.</li>'}
+      </ul>
+    </div>
+  </div>`;
+}
+
+
+function getSchoolSchedule(s, sIdx){
+  const items = s.t || [];
+  const zoneOrder = {'غرف خدمات وخزانات':1, 'مبنى رئيسي':2, 'موقع عام':3};
+  const discOrder = {'مدني':1, 'ميكانيكا':2, 'كهرباء':3, 'معماري':4};
+  const remItems = items.filter(t => (t.p||0) < 100);
+  const buckets = {};
+  remItems.forEach(t => {
+    const k = `${t.z}|${t.d}`;
+    buckets[k] = (buckets[k] || 0) + (100 - (t.p||0)) / 100;
+  });
+  const topKeys = Object.entries(buckets).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const rows = items.map((t, idx) => {
+    const p = t.p || 0;
+    const remW = (100 - p) / 100;
+    const zRank = zoneOrder[t.z] || 2;
+    const dRank = discOrder[t.d] || 2;
+    let baseStartW = 1, durW = 1;
+    if(t.z === 'غرف خدمات وخزانات'){ baseStartW = 1; durW = (t.d==='ميكانيكا'||t.d==='كهرباء')?3:2; }
+    else if(t.z === 'مبنى رئيسي'){
+      if(t.d==='مدني'){ baseStartW = 1; durW = 2; }
+      else if(t.d==='ميكانيكا'||t.d==='كهرباء'){ baseStartW = 2; durW = 4; }
+      else { baseStartW = 3; durW = 3; }
+    } else { baseStartW = 5; durW = 3; }
+    const scaledDur = p===100 ? 0 : Math.max(1, Math.min(8, Math.ceil(durW * (0.4 + remW*0.7))));
+    const startW = p===100 ? 8 : Math.max(1, Math.min(8, baseStartW));
+    const endW = p===100 ? 8 : Math.min(8, startW + scaledDur - 1);
+    const isCritical = p<100 && (topKeys.includes(`${t.z}|${t.d}`) || (t.z==='مبنى رئيسي' && (t.d==='كهرباء'||t.d==='ميكانيكا') && p<60));
+    const pred = t.z==='موقع عام' ? 'MB-AR-PNT, SR-ME-FIRE' : (t.z==='مبنى رئيسي' && t.d==='معماري' ? 'MB-EL-CBL, MB-ME-HVAC' : (t.z==='مبنى رئيسي' && (t.d==='كهرباء'||t.d==='ميكانيكا') ? 'SR-CV-CONC' : 'بداية المشروع'));
+    const eng = resolveEngForDisc(s, t.d).name;
+    return {idx, id:t.id, z:t.z, d:t.d, n:t.n, p, v:t.v||0, eng, startW, endW, durW:scaledDur, isCritical, pred, zRank, dRank};
+  });
+  rows.sort((a,b)=> (b.isCritical-a.isCritical) || (a.zRank-b.zRank) || (a.startW-b.startW) || (a.dRank-b.dRank));
+  const critCount = rows.filter(r=>r.isCritical).length;
+  const avgP = pc(s);
+  const remBudget = Math.max(0, (s.b||0) - (s.pd||0));
+  const reqDaily = (100 - avgP) / 60;
+  return {rows, critCount, avgP, remBudget, reqDaily, topKeys};
+}
+
+function downloadSchoolRelXlsx(i){
+  const s = S[i];
+  const sch = getSchoolSchedule(s, i);
+  const engPerf = getLastMonthEngPerf(s, i);
+  const paidPct = s.b ? (s.pd/s.b*100) : 0;
+  const escXml = x => String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  // Build relational Excel 2003/SpreadsheetML XML compatible with Excel & LibreOffice, OR CSV fallback?
+  // Wait: browser-side XLSX with real relational formulas: let's generate a clean .xls (XML Spreadsheet) or .csv?
+  // Actually SpreadsheetML (.xls) supports multiple sheets, formulas, column widths, and RTL!
+  const sheet1Rows = [
+    ['المدرسة', s.n],
+    ['مهندس مدني/معماري', s.m.pe],
+    ['مهندس كهرباء', s.m.el],
+    ['مهندس ميكانيكا', s.m.me],
+    ['نسبة الإنجاز الفعلية %', (sch.avgP/100)],
+    ['التكلفة الإجمالية (ر.س)', s.b],
+    ['المستخلصات المصروفة (ر.س)', s.pd],
+    ['المتبقي من العقد (ر.س)', '=B6-B7'],
+    ['نسبة الصرف %', '=B7/B6'],
+    ['معدل الإنجاز اليومي المطلوب (60 يوم)', '=(1-B5)/60'],
+    ['عدد البنود الكلية في الجدول', `=COUNTA(Schedule!A2:A${sch.rows.length+1})`],
+    ['ملاحظات التقرير', RN[s.n]||'']
+  ];
+
+  const schedHdr = ['الكود','الموقع','التخصص','المهندس المسؤول','البند','الإنجاز %','العبء المتبقي','الأسبقية (Predecessor)','الأسبوع البداية (W1-W8)','الأسبوع النهاية (W1-W8)','المدة (أسابيع)','مسار حرج؟','القيمة (ر.س)','القيمة المنجزة (ر.س)'];
+  const schedBody = sch.rows.map((r, idx) => {
+    const rn = idx + 2;
+    return [
+      r.id, r.z, r.d, r.eng, r.n, r.p/100,
+      `=1-F${rn}`, r.pred, r.startW, r.endW, `=J${rn}-I${rn}+1`,
+      r.isCritical ? 'CRITICAL' : 'NORMAL', r.v, `=M${rn}*F${rn}`
+    ];
+  });
+
+  const engHdr = ['الدور','المهندس','متوسط البنود %','مهام آخر شهر','متأخر','نسبة الالتزام %','مؤشر الأداء %','فجوة الإنجاز مقابل المتوسط'];
+  const engBody = engPerf.map((e, idx) => {
+    const rn = idx + 2;
+    return [e.lbl, e.name, e.avgP/100, e.recentTasksCount, e.overdueCount, e.rate/100, e.perfScore/100, `=C${rn}-Summary!$B$5`];
+  });
+
+  const mkRow = cells => '<Row>' + cells.map(c => {
+    if(typeof c === 'string' && c.startsWith('=')) return `<Cell ss:Formula="${escXml(c)}"><Data ss:Type="Number">0</Data></Cell>`;
+    if(typeof c === 'number') return `<Cell><Data ss:Type="Number">${c}</Data></Cell>`;
+    return `<Cell><Data ss:Type="String">${escXml(c)}</Data></Cell>`;
+  }).join('') + '</Row>';
+
+  const xml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="Summary">
+  <Table>${sheet1Rows.map(mkRow).join('')}</Table>
+ </Worksheet>
+ <Worksheet ss:Name="Schedule">
+  <Table>${mkRow(schedHdr)}${schedBody.map(mkRow).join('')}</Table>
+ </Worksheet>
+ <Worksheet ss:Name="Engineers_30D">
+  <Table>${mkRow(engHdr)}${engBody.map(mkRow).join('')}</Table>
+ </Worksheet>
+</Workbook>`;
+
+  const blob = new Blob([xml], {type:'application/vnd.ms-excel;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Schedule_CP_${s.n.replace(/\s+/g,'_')}_60Days.xls`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  toast(`تم تصدير شيت الإكسل (علاقات + مسار حرج) لمدرسة ${s.n}`);
+}
+
+function detail(i){
+ const s=S[i],a=pc(s);
+ return `${(activeRole==='pm'||activeRole==='dept')?'<button class="l" data-a="back">← كل المدارس</button>':''}
+ <div class="row" style="margin-top:12px"><h1 style="margin:0">${esc(s.n)} <span class="pill">${s.t.length} بند رئيسي</span></h1><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="l" data-a="rep_open_school" data-i="${i}">📄 تقرير المدرسة</button><button class="l" data-a="cp_xlsx" data-i="${i}">📊 تصدير Excel (مسار حرج 60 يوم)</button></span></div>
+ <div class="mu" style="margin-bottom:8px">مهندسو المدرسة: مدني/معماري <b>${esc(s.m.pe)}</b> • كهرباء <b>${esc(s.m.el)}</b> • ميكانيكا <b>${esc(s.m.me)}</b> • سلامة <b>${esc(s.m.sf)}</b> • مساحة <b>${esc(s.m.sv)}</b></div>
+ <div class="g" style="margin-top:10px">${kpi('الإنجاز الفعلي',a.toFixed(0)+'%',(s.manualP!==null&&s.manualP!==undefined&&s.manualP!==''?'نسبة يدوية • ':'')+`${doneCnt(s)} من ${s.t.length} بند منتهي`)}${kpi('التكلفة',f(s.b)+' ر.س','','mo val-box')}${kpi('المستخلصات المصروفة',f(s.pd)+' ر.س',pp(s).toFixed(0)+'%','mo val-box')}${kpi('المتبقي',f(s.b-s.pd)+' ر.س','','mo val-box')}</div>
+ ${wkSchool(s)}
+ <div class="c ed ee np" style="margin-top:10px">
+  <b style="margin-left:6px">تعديل سريع لبيانات المدرسة:</b>
+  <label>الإنجاز % <input type="number" min="0" max="100" value="${Math.round(a)}" data-a="s_manual_p" data-i="${i}" style="width:76px"></label>
+  <button class="t-mini" data-a="s_auto_p" data-i="${i}">تلقائي</button>
+  ${activeRole==='pm'?`<label>التكلفة <input type="number" min="0" step="1000" value="${s.b}" data-a="s_b" data-i="${i}" style="width:120px"></label>
+  <label>المصروف <input type="number" min="0" step="1000" value="${s.pd}" data-a="s_pd" data-i="${i}" style="width:120px"></label>`:''}
+  <label>مدني/معماري <input type="text" value="${esc(s.m.pe||'')}" data-a="s_m_pe" data-i="${i}" style="width:115px"></label>
+  <label>كهرباء <input type="text" value="${esc(s.m.el||'')}" data-a="s_m_el" data-i="${i}" style="width:115px"></label>
+  <label>ميكانيكا <input type="text" value="${esc(s.m.me||'')}" data-a="s_m_me" data-i="${i}" style="width:115px"></label>
+ </div>
+ 
+ <div class="tab-bar np">
+  <button class="tab-btn ${schoolTab==='items'?'active':''}" data-a="stab" data-tab="items">📋 البنود والمقايسة</button>
+  <button class="tab-btn ${schoolTab==='gantt'?'active':''}" data-a="stab" data-tab="gantt">📈 الجدول الزمني و Gantt Chart (المسار الحرج)</button>
+ </div>
+ ${schoolTab==='gantt' ? renderSchoolGanttTab(s,i) : `
+  ${tl(s,i,t=>t.p>0&&t.p<100,'الأنشطة الجارية','kr')}
+  ${tl(s,i,t=>t.p==0,'لم تبدأ','kn')}
+  ${tl(s,i,t=>t.p==100,'منتهية','kd')}
+ `}
+ <h2 class="ee np">إضافة بند رئيسي جديد</h2><div class="c ed ee np" style="margin:0">
+ <select id="nz"><option>موقع عام</option><option selected>مبنى رئيسي</option><option>غرف خدمات وخزانات</option></select>
+ <select id="nd"><option>مدني</option><option>معماري</option><option>ميكانيكا</option><option>كهرباء</option></select>
+ <input id="nn" placeholder="وصف البند" style="min-width:220px"><input id="nv" type="number" min="0" placeholder="القيمة ر.س"><button data-a="add" data-i="${i}">إضافة</button></div>`;
+}
+
+function buildAnalyticsSvg(scopedTasks, groups){
+  const c=computeCompliance(scopedTasks);
+  const segs=[
+    {label:'منجز في الوقت',val:c.onTime,color:'#1e9e5a'},
+    {label:'منجز متأخر',val:c.lateDone,color:'#d9822b'},
+    {label:'متأخر عن الديدلاين',val:c.overdue,color:'#c0392b'},
+    {label:'ضمن الوقت / اليوم',val:c.onTrack+c.dueToday,color:'#1f5fbf'}
+  ];
+  const total=Math.max(1,c.total);
+  const r=42,circ=2*Math.PI*r;
+  let offset=0;
+  const arcs=segs.map(s=>{
+    const len=(s.val/total)*circ;
+    const el=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.color}" stroke-width="16" stroke-dasharray="${len.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 60 60)"></circle>`;
+    offset+=len;
+    return el;
+  }).join('');
+
+  const engBars=groups.map(g=>{
+    const gc=computeCompliance(g.items);
+    const pOn=Math.round((gc.onTime/Math.max(1,gc.total))*100);
+    const pLate=Math.round((gc.lateDone/Math.max(1,gc.total))*100);
+    const pOver=Math.round((gc.overdue/Math.max(1,gc.total))*100);
+    return `<div class="eng-bar-row">
+      <div class="row"><span><b>${esc(g.eng)}</b> <span class="mu">(${esc(g.school)} - ${esc(g.disc)})</span></span><span><b>${gc.rate}%</b> التزام <span class="mu">(${gc.done}/${gc.total})</span></span></div>
+      <div class="bar" style="height:11px;display:flex">
+        <i style="width:${pOn}%;background:#1e9e5a" title="منجز في الوقت"></i>
+        <i style="width:${pLate}%;background:#d9822b" title="منجز متأخر"></i>
+        <i style="width:${pOver}%;background:#c0392b" title="متأخر"></i>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `<div class="analytics-box">
+    <div class="row"><b>📊 التحليل البياني للالتزام بالديدلاين</b><span class="badge ${c.overdue?'b-bad':(c.total?'b-ok':'b-mu')}">نسبة الالتزام: ${c.rate}%</span></div>
+    <div class="chart-grid">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--tr)" stroke-width="16"></circle>
+          ${arcs}
+          <text x="60" y="57" text-anchor="middle" fill="var(--tx)" font-size="18" font-weight="bold">${c.rate}%</text>
+          <text x="60" y="74" text-anchor="middle" fill="var(--mu)" font-size="10">الالتزام</text>
+        </svg>
+        <div>
+          ${segs.map(s=>`<div style="font-size:13px;margin-bottom:3px"><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${s.color};margin-left:6px"></i>${s.label}: <b>${s.val}</b></div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="mu" style="margin-bottom:6px">مقارنة الالتزام حسب مهندس المدرسة وتخصصه:</div>
+        ${engBars||'<div class="mu">أضف مهام لتظهر المقارنة البيانية.</div>'}
+      </div>
+    </div>
+  </div>`;
+}
+
+function getScopedWT(){
+  if(activeRole==='pm') return WT;
+  if(activeRole==='eng' && activeSchoolIdx!==null && S[activeSchoolIdx]){
+    const sn = S[activeSchoolIdx].n;
+    return WT.filter(x=>x.school===sn && (x.roleKey==='pe' || x.disc==='مدني' || x.disc==='معماري' || !x.roleKey));
+  }
+  if(activeRole==='dept' && activeDept && DEPT_META[activeDept]){
+    const dm = DEPT_META[activeDept];
+    if(dm.disc==='ALL') return WT.filter(x=>x.roleKey===activeDept);
+    return WT.filter(x=>x.disc===dm.disc || x.roleKey===activeDept);
+  }
+  return [];
+}
+
+function weeklyDrawer(){
+  if(!showTaskDrawer)return '';
+  const isPM = (activeRole==='pm');
+  const baseList = getScopedWT();
+  const schoolFiltered = isPM ? (filterSchool==='ALL'?baseList:baseList.filter(x=>x.school===filterSchool)) : baseList;
+  const groups = groupTasksByEng(schoolFiltered);
+  const visibleGroups = (isPM && filterEngKey!=='ALL') ? groups.filter(g=>g.key===filterEngKey) : groups;
+  const visibleTasks = visibleGroups.flatMap(g=>g.items);
+
+  return `<div class="c np task-panel">
+    <div class="row" style="margin-bottom:10px">
+      <b>${isPM ? `📋 التاسكات الأسبوعية لمهندسي المدارس (${WT.length} بند)` : `📋 مهامي المطلوبة (${baseList.length} مهمة)`}</b>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        ${isPM ? `<select data-a="wt_filter_school">
+          <option value="ALL">كل المدارس</option>
+          ${S.map(s=>`<option value="${esc(s.n)}" ${filterSchool===s.n?'selected':''}>${esc(s.n)}</option>`).join('')}
+        </select>
+        <select data-a="wt_filter_eng">
+          <option value="ALL">كل المهندسين (${groups.length})</option>
+          ${groups.map(g=>`<option value="${esc(g.key)}" ${filterEngKey===g.key?'selected':''}>${esc(g.eng)} — ${esc(g.school)} (${esc(g.disc)})</option>`).join('')}
+        </select>
+        <button class="t-mini" data-a="wt_toggle_analytics">${showAnalytics?'إخفاء التحليل':'إظهار التحليل'}</button>
+        <button class="t-mini" data-a="wt_print_eng" data-ek="${esc(filterEngKey)}">🖨 طباعة شيت المهندس</button>
+        <button class="t-mini" data-a="wt_print_all">🖨 طباعة كل الشيتات</button>
+        <button class="t-mini dng" data-a="wt_clear">تفريغ الكل</button>` : ''}
+        <button class="t-mini" data-a="wt_toggle">إغلاق</button>
+      </span>
+    </div>
+    ${isPM && showAnalytics ? buildAnalyticsSvg(visibleTasks,visibleGroups) : ''}
+    ${visibleGroups.length?visibleGroups.map(g=>{
+      const gc=computeCompliance(g.items);
+      return `<div class="eng-sheet">
+      <div class="row" style="margin-bottom:8px">
+        <span><b>المهندس: ${esc(g.eng)}</b> <span class="pill">${esc(g.roleLabel)}</span> <span class="pill">${esc(g.school)}</span> <span class="pill">${esc(g.disc)}</span> <span class="badge ${gc.overdue?'b-bad':'b-ok'}">التزام ${gc.rate}%</span></span>
+        ${isPM ? `<button class="t-mini" data-a="wt_print_eng" data-ek="${esc(g.key)}">🖨 طباعة شيت هذا المهندس</button>` : ''}
+      </div>
+      ${g.items.map(it=>{
+        const st=getTaskStatus(it);
+        return `<div class="task-item">
+          <div style="flex:1;min-width:240px">
+            ${isPM ? `<input type="checkbox" class="chk" ${it.done?'checked':''} data-a="wt_done" data-idx="${it.idx}" title="اعتماد الإنجاز">` : (it.done ? '<span class="badge b-ok">✓ معتمد</span> ' : '')}
+            <b style="${it.done?'text-decoration:line-through;opacity:.65':''}">${esc(it.title)}</b>
+            <span class="pill">#${esc(it.code||'-')}</span>
+            <span class="badge ${st.cls}">${st.label}</span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <label class="t-mini" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px">📷 رفع صورة<input type="file" accept="image/*" style="display:none" data-a="wt_photo" data-idx="${it.idx}"></label>
+            <span class="pill">صور: ${(it.photos||[]).length}</span>
+            <label class="mu">النسبة: <b>${it.p||0}%</b></label>
+            ${isPM ? `<label class="mu">الديدلاين: <input type="date" value="${esc(it.due||ds(7))}" data-a="wt_due" data-idx="${it.idx}"></label>` : `<span class="mu">الديدلاين: <b>${esc(it.due||ds(7))}</b></span>`}
+            <input type="text" placeholder="ملاحظة / سبب / تأكيد إنجاز..." value="${esc(it.note||'')}" data-a="wt_note" data-idx="${it.idx}" style="width:190px">
+            ${isPM ? `<button class="x" data-a="wt_rm" data-idx="${it.idx}">×</button>` : ''}
+          </div>
+          ${(it.photos&&it.photos.length)?`<div style="width:100%;display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${it.photos.map((ph,pi)=>`<img src="${ph.data}" title="${esc(ph.name||'صورة')} - ${esc(ph.ts||'')}" style="width:58px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--bd);cursor:pointer" data-a="view_photo" data-idx="${it.idx}" data-pi="${pi}">`).join('')}</div>`:''}
+        </div>`;
+      }).join('')}
+    </div>`;}).join(''):`<div class="mu">${isPM?'لا توجد مهام مطابقة للفلتر الحالي. علّم على مربع ☑ بجانب أي بند لإضافته للمهندس المختص.':'لا توجد مهام مسندة إليك حالياً.'}</div>`}
+  </div>`;
+}
+
+function buildPrintSheets(){if(printMode==='rep')return `<div class="print-sheet">${buildSchoolPrintReport()}</div>`;
+  const groups=groupTasksByEng(WT);
+  const targetGroups=printEngKey==='ALL'?groups:groups.filter(g=>g.key===printEngKey);
+  if(!targetGroups.length){
+    return `<div class="print-sheet"><div class="sheet-hdr"><div><h2>شيت التاسك الأسبوعي</h2><div class="mu">لا توجد مهام محددة للطباعة.</div></div></div></div>`;
+  }
+  return `<div class="print-sheet">${targetGroups.map(g=>{
+    const gc=computeCompliance(g.items);
+    return `<div class="eng-page">
+      <div class="sheet-hdr">
+        <div>
+          <h2 style="margin:0 0 4px">شيت التاسك الأسبوعي — ${esc(g.eng)}</h2>
+          <div><b>المدرسة:</b> ${esc(g.school)} &nbsp;|&nbsp; <b>التخصص:</b> ${esc(g.disc)} &nbsp;|&nbsp; <b>الصفة:</b> ${esc(g.roleLabel)}</div>
+        </div>
+        <div style="text-align:left;font-size:12px">
+          <div><b>تاريخ الإصدار:</b> ${ds(0)}</div>
+          <div><b>نسبة الالتزام:</b> ${gc.rate}% (${gc.done}/${gc.total})</div>
+        </div>
+      </div>
+      <table class="sheet-tbl">
+        <thead>
+          <tr>
+            <th style="width:34px">م</th>
+            <th style="width:72px">الكود</th>
+            <th style="width:95px">الموقع</th>
+            <th>البند / المهمة المطلوبة</th>
+            <th style="width:96px">الديدلاين</th>
+            <th style="width:200px">النوت / الملاحظات</th>
+            <th style="width:92px">الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${g.items.map((it,k)=>{
+            const st=getTaskStatus(it);
+            return `<tr>
+              <td>${k+1}</td>
+              <td>${esc(it.code||'-')}</td>
+              <td>${esc(it.zone||'-')}</td>
+              <td><b>${esc(it.title)}</b></td>
+              <td>${esc(it.due||ds(7))}</td>
+              <td>${esc(it.note||'')}</td>
+              <td>${st.label}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+      <div style="margin-top:22px;display:flex;justify-content:space-between;font-size:12px">
+        <div>توقيع المهندس (${esc(g.eng)}): ______________________</div>
+        <div>اعتماد مدير المشروع: ______________________</div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+
+function getLastMonthEngPerf(s, sIdx){
+  const cutoff=ds(-30);
+  const roles=[['pe','مدني/معماري'],['el','كهرباء'],['me','ميكانيكا'],['sf','سلامة'],['sv','مساحة']];
+  const engTasks=WT.filter(x=>x.school===s.n);
+  return roles.map(([rk,lbl])=>{
+    const name=(s.m&&s.m[rk])||'غير محدد';
+    const rTasks=engTasks.filter(x=>x.roleKey===rk||(rk==='pe'&&!x.roleKey&&(x.disc==='مدني'||x.disc==='معماري')));
+    const recentTasks=rTasks.filter(x=>(x.doneDate||x.created||ds(0))>=cutoff);
+    const comp=computeCompliance(rTasks);
+    const roleItems=s.t.filter(t=>(DISC_ROLE[t.d]||'pe')===rk);
+    const avgP=roleItems.length?Math.round(roleItems.reduce((a,t)=>a+t.p,0)/roleItems.length):0;
+    const recentHist=[];
+    roleItems.forEach(t=>{
+      (t.h||[]).forEach(h=>{if(h.d>=cutoff)recentHist.push(h.p);});
+    });
+    const perfScore=rTasks.length?comp.rate:avgP;
+    return {rk,lbl,name,avgP,tasksCount:rTasks.length,recentTasksCount:recentTasks.length,doneCount:comp.done,overdueCount:comp.overdue,rate:comp.rate,perfScore,histUpdates:recentHist.length};
+  });
+}
+
+function buildSchoolReportAnalytics(s, sIdx){
+  const actualP=pc(s);
+  const paidPct=pp(s);
+  const rem=Math.max(0,s.b-s.pd);
+  const activeItems=s.t.filter(t=>t.p>0&&t.p<100);
+  const doneItems=s.t.filter(t=>t.p===100);
+  const newItems=s.t.filter(t=>t.p===0);
+  const engPerf=getLastMonthEngPerf(s,sIdx);
+
+  const discStats=['مدني','معماري','ميكانيكا','كهرباء'].map(d=>{
+    const arr=s.t.filter(t=>t.d===d);
+    const avg=arr.length?Math.round(arr.reduce((a,t)=>a+t.p,0)/arr.length):0;
+    const act=arr.filter(t=>t.p>0&&t.p<100).length;
+    return {d,avg,act,total:arr.length};
+  });
+
+  const barSvg=engPerf.map((e,idx)=>{
+    const y=18+idx*34;
+    const w=Math.max(4,Math.round(e.perfScore*2.1));
+    const col=e.perfScore>=80?'#1e9e5a':(e.perfScore>=50?'#1f5fbf':'#c0392b');
+    return `<text x="295" y="${y+13}" text-anchor="end" fill="var(--tx)" font-size="11">${esc(e.name)} (${e.lbl.split('/')[0]})</text>
+            <rect x="75" y="${y}" width="210" height="16" rx="4" fill="var(--tr)"></rect>
+            <rect x="${285-w}" y="${y}" width="${w}" height="16" rx="4" fill="${col}"></rect>
+            <text x="68" y="${y+13}" text-anchor="end" fill="var(--tx)" font-size="11" font-weight="bold">${e.perfScore}%</text>`;
+  }).join('');
+
+  return `<div class="rep-grid">
+    <div class="c">
+      <b>📈 مقارنة الإنجاز الفعلي مقابل صرف المستخلصات</b>
+      <div style="margin-top:8px">
+        <div class="row"><span>الإنجاز الفعلي للمدرسة</span><b>${actualP.toFixed(0)}%</b></div>${bar(actualP,'')}
+        <div class="row"><span>نسبة صرف المستخلصات (${f(s.pd)} / ${f(s.b)})</span><b>${paidPct.toFixed(0)}%</b></div>${bar(paidPct,'pd')}
+        <div class="row mu"><span>المتبقي من العقد: <b>${f(rem)} ر.س</b></span><span>جارية: <b>${activeItems.length}</b> | منتهية: <b>${doneItems.length}</b> | لم تبدأ: <b>${newItems.length}</b></span></div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="mu" style="margin-bottom:4px">إنجاز التخصصات:</div>
+        ${discStats.map(x=>`<div class="row" style="font-size:12px"><span>${x.d} (جارية: ${x.act}/${x.total})</span><b>${x.avg}%</b></div>${bar(x.avg,x.avg===100?'ok':'')}`).join('')}
+      </div>
+    </div>
+    ${activeRole==='pm' ? `<div class="c">
+      <b>👷 أداء المهندسين آخر شهر (30 يوماً)</b>
+      <svg width="100%" height="195" viewBox="0 0 305 195" style="margin-top:4px">${barSvg}</svg>
+      ${engPerf.map(e=>`<div class="eng-perf-row">
+        <div class="row"><span><b>${esc(e.name)}</b> <span class="mu">(${e.lbl})</span></span><span>متوسط بنوده: <b>${e.avgP}%</b> | مهام الشهر: <b>${e.recentTasksCount}</b> | متأخر: <b>${e.overdueCount}</b></span></div>
+      </div>`).join('')}
+    </div>` : ''}
+  </div>`;
+}
+
+function reportDrawer(){
+  if(!showReportDrawer)return '';
+  const idx=Math.min(S.length-1,Math.max(0,reportSchoolIdx||0));
+  const s=S[idx];
+  const actualP=pc(s);
+  const paidPct=pp(s);
+  const rem=Math.max(0,s.b-s.pd);
+  const activeItems=s.t.filter(t=>t.p>0&&t.p<100);
+  const engPerf=getLastMonthEngPerf(s,idx);
+  const noteVal=RN[s.n]||'';
+
+  return `<div class="c np task-panel">
+    <div class="row" style="margin-bottom:10px">
+      <b>📄 شيت تقرير المدرسة — ${esc(s.n)}</b>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <select data-a="rep_school">
+          ${S.map((sc,i)=>`<option value="${i}" ${i===idx?'selected':''}>${esc(sc.n)}</option>`).join('')}
+        </select>
+        <button class="t-mini" data-a="rep_print">🖨 طباعة شيت التقرير</button>
+        <button class="t-mini" data-a="rep_toggle">إغلاق</button>
+      </span>
+    </div>
+    <div class="g">
+      ${kpi('نسبة الإنجاز الفعلية',actualP.toFixed(0)+'%',`${doneCnt(s)} من ${s.t.length} بند منتهي`)}
+      ${kpi('المستخلصات المصروفة',f(s.pd)+' ر.س',paidPct.toFixed(0)+'% من '+f(s.b),'mo val-box')}
+      ${kpi('المتبقي من العقد',f(rem)+' ر.س','','mo val-box')}
+      ${kpi('البنود الجاري العمل عليها',activeItems.length+' بند','من أصل '+s.t.length)}
+    </div>
+    <div style="margin-top:12px">${buildSchoolReportAnalytics(s,idx)}</div>
+    <div class="c" style="margin-top:12px">
+      <b>📌 البنود الجاري العمل عليها حالياً (${activeItems.length})</b>
+      ${activeItems.length?`<table class="sheet-tbl"><thead><tr><th style="width:72px">الكود</th><th style="width:110px">الموقع</th><th style="width:85px">التخصص</th><th>البند</th><th style="width:80px">الإنجاز</th></tr></thead><tbody>${activeItems.map(t=>`<tr><td>${esc(t.id)}</td><td>${esc(t.z)}</td><td>${esc(t.d)}</td><td>${esc(t.n)}</td><td><b>${t.p}%</b></td></tr>`).join('')}</tbody></table>`:'<div class="mu" style="margin-top:6px">لا توجد بنود جارية حالياً.</div>'}
+    </div>
+    <div class="c" style="margin-top:12px">
+      <b>📝 ملخص وملاحظات التقرير الشهري للمدرسة</b>
+      <textarea class="rep-note" data-a="rep_note" placeholder="اكتب ملاحظات التسليم، المعوقات، أو توصيات المستخلص...">${esc(noteVal)}</textarea>
+    </div>
+  </div>`;
+}
+
+function buildSchoolPrintReport(){
+  const idx=Math.min(S.length-1,Math.max(0,reportSchoolIdx||0));
+  const s=S[idx];
+  const actualP=pc(s);
+  const paidPct=pp(s);
+  const rem=Math.max(0,s.b-s.pd);
+  const activeItems=s.t.filter(t=>t.p>0&&t.p<100);
+  const engPerf=getLastMonthEngPerf(s,idx);
+  const noteVal=RN[s.n]||'';
+  return `<div class="eng-page">
+    <div class="sheet-hdr">
+      <div>
+        <h2 style="margin:0 0 4px">تقرير المدرسة الشهري — ${esc(s.n)}</h2>
+        <div><b>نسبة الإنجاز الفعلية:</b> ${actualP.toFixed(0)}% &nbsp;|&nbsp; <b>المستخلصات المصروفة:</b> ${f(s.pd)} ر.س (${paidPct.toFixed(0)}%) &nbsp;|&nbsp; <b>المتبقي:</b> ${f(rem)} ر.س</div>
+      </div>
+      <div style="text-align:left;font-size:12px"><div><b>التاريخ:</b> ${ds(0)}</div><div><b>البنود الجارية:</b> ${activeItems.length}</div></div>
+    </div>
+    ${activeRole==='pm' ? `<h3>أداء المهندسين آخر شهر</h3>
+    <table class="sheet-tbl"><thead><tr><th>المهندس</th><th>التخصص</th><th>متوسط البنود</th><th>مهام الشهر</th><th>متأخر</th><th>مؤشر الأداء</th></tr></thead><tbody>${engPerf.map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.lbl)}</td><td>${e.avgP}%</td><td>${e.recentTasksCount}</td><td>${e.overdueCount}</td><td><b>${e.perfScore}%</b></td></tr>`).join('')}</tbody></table>` : ''}
+    <h3 style="margin-top:14px">البنود الجاري العمل عليها</h3>
+    <table class="sheet-tbl"><thead><tr><th>الكود</th><th>الموقع</th><th>التخصص</th><th>البند</th><th>الإنجاز</th></tr></thead><tbody>${activeItems.map(t=>`<tr><td>${esc(t.id)}</td><td>${esc(t.z)}</td><td>${esc(t.d)}</td><td>${esc(t.n)}</td><td>${t.p}%</td></tr>`).join('')}</tbody></table>
+    ${noteVal?`<div style="margin-top:12px"><b>ملاحظات التقرير:</b> ${esc(noteVal)}</div>`:''}
+  </div>`;
+}
+
+function trkDrawer(){
+  if(!showTrkDrawer || activeRole==='pm') return '';
+  const list = getScopedTRK();
+  const today = ds(0);
+  return `<div class="c np task-panel">
+    <div class="row" style="margin-bottom:10px">
+      <b>📌 البنود المطلوب تتبعها يومياً (${list.length})</b>
+      <button class="t-mini" data-a="trk_toggle">إغلاق</button>
+    </div>
+    ${list.length ? list.map(tr=>{
+      const ti = TRK.indexOf(tr);
+      const logs = (tr.logs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+      const tLog = logs.find(l=>l.date===today) || {date:today, p:(logs[0]?logs[0].p:0), workers:(logs[0]?logs[0].workers:0), note:'', photos:[]};
+      return `<div class="eng-sheet">
+        <div class="row" style="margin-bottom:6px">
+          <span><b>${esc(tr.title)}</b> ${tr.code?`<span class="pill">#${esc(tr.code)}</span>`:''} <span class="pill">${esc(tr.school)}</span> <span class="pill">${tr.disc==='ALL'?'كل التخصصات':esc(tr.disc)}</span></span>
+          <span class="mu">تحديث اليوم: <b>${today}</b></span>
+        </div>
+        <div class="ed" style="margin-top:4px;margin-bottom:8px">
+          <label>نسبة الإنجاز % <input type="number" class="p" min="0" max="100" id="trk_p_${ti}" value="${tLog.p}"></label>
+          <label>عدد العمالة <input type="number" class="p" min="0" id="trk_w_${ti}" value="${tLog.workers}"></label>
+          <input type="text" id="trk_n_${ti}" placeholder="ملاحظة اليوم..." value="${esc(tLog.note||'')}" style="flex:1;min-width:160px">
+          <label class="t-mini" style="cursor:pointer;display:inline-flex;align-items:center;gap:4px">📷 صورة اليوم<input type="file" accept="image/*" style="display:none" data-a="trk_photo" data-ti="${ti}"></label>
+          <button class="t-mini" style="background:var(--ok);color:#fff;border-color:var(--ok)" data-a="trk_save_day" data-ti="${ti}">حفظ تحديث اليوم</button>
+        </div>
+        ${(tLog.photos&&tLog.photos.length)?`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">${tLog.photos.map((ph,pi)=>`<img src="${ph.data}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--bd);cursor:pointer" data-a="view_trk_photo" data-ti="${ti}" data-date="${today}" data-pi="${pi}">`).join('')}</div>`:''}
+        ${logs.length ? `<div class="mu" style="font-size:12px;margin-top:4px"><b>سجل الأيام السابقة:</b> ${logs.slice(0,5).map(l=>`${l.date}: ${l.p}% / ${l.workers} عامل`).join(' • ')}</div>`:''}
+      </div>`;
+    }).join('') : '<div class="mu">لا توجد بنود تتبع يومي مسندة إليك حالياً.</div>'}
+  </div>`;
+}
+
+const panel=()=>`<div class="np screen-only" style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap">
+ <input id="q" type="search" placeholder="🔍 ابحث برقم البند أو الوصف أو القسم أو الموقع" value="${esc(q)}" style="flex:1;min-width:220px">
+ <button class="l" data-a="rep_toggle">📄 تقرير المدرسة</button>
+ ${activeRole==='pm'
+   ? `<button class="l" data-a="wt_toggle">📋 التاسكات والالتزام (${WT.length})</button>
+ <button class="l" data-a="wt_print_all">🖨 طباعة شيتات المهندسين</button>`
+   : `<button class="l" data-a="wt_toggle">📋 مهامي المطلوبة (${getScopedWT().length})</button>
+ <button class="l" data-a="trk_toggle">📌 التتبع اليومي (${getScopedTRK().length})</button>`}
+ ${activeRole==='pm'?'<button class="l" data-a="op">⚙ الإعدادات</button>':''}
+</div>`+(sel!==null||!showTaskDrawer?`<div class="screen-only">${filterBar()}</div>`:'')+(op && activeRole==='pm'?`<div class="c np screen-only" style="margin-bottom:12px"><div class="row"><div class="sh">إظهار / إخفاء الأقسام وإدارة كلمات المرور</div><button class="t-mini" data-a="pw_mgr_toggle">🔑 إدارة كلمات المرور للمهندسين</button></div>${Object.keys(LB).map(k=>`<label class="fl"><input type="checkbox" data-a="c" data-k="${k}" ${C[k]?'checked':''}>${LB[k]}</label>`).join('')}</div>`:'');
+
+function triggerPrintReport(){
+  printMode='rep';
+  document.body.classList.add('print-eng-mode');
+  draw();
+  setTimeout(()=>{window.print();setTimeout(()=>{printMode='eng';document.body.classList.remove('print-eng-mode');draw();},250);},80);
+}
+function triggerPrint(engKey){
+  if(!WT.length){toast('أضف بنوداً للتاسك الأسبوعي أولاً');return;}
+  printMode='eng';
+  printEngKey=engKey||'ALL';
+  document.body.classList.add('print-eng-mode');
+  draw();
+  setTimeout(()=>{
+    window.print();
+    setTimeout(()=>{
+      document.body.classList.remove('print-eng-mode');
+      draw();
+    },250);
+  },80);
+}
+
+
+const ROLE_KEY = 'schools5_active_role_v30';
+const ENG_SCHOOL_KEY = 'schools5_active_school_v30';
+const ENG_DEPT_KEY = 'schools5_active_dept_v30';
+const ENG_PWS_KEY = 'schools5_eng_pws_v30';
+const DEPT_PWS_KEY = 'schools5_dept_pws_v30';
+const PM_PW_KEY = 'schools5_pm_pw_v30';
+const DEF_ENG_PWS = ['sal1','sal2','man1','qib1','riy1'];
+const DEF_DEPT_PWS = { el:'elec1', me:'mech1', sv:'surv1', sf:'safe1' };
+const DEPT_META = {
+  el: { label:'مهندس الكهرباء', disc:'كهرباء', name:'محمد عبد العزيز' },
+  me: { label:'مهندس الميكانيكا', disc:'ميكانيكا', name:'عبد الحميد السيد' },
+  sv: { label:'مهندس المساحة', disc:'ALL', name:'سامح جلال' },
+  sf: { label:'مهندس السيفتي (السلامة)', disc:'ALL', name:'محمد نور' }
+};
+const DEF_PM_PW = 'pm123';
+let activeRole = getLS(ROLE_KEY) || ''; // '' | 'eng' | 'dept' | 'pm'
+let activeSchoolIdx = getLS(ENG_SCHOOL_KEY) !== null && getLS(ENG_SCHOOL_KEY) !== '' ? parseInt(getLS(ENG_SCHOOL_KEY), 10) : null;
+let activeDept = getLS(ENG_DEPT_KEY) || '';
+let pmUnlocked = (activeRole === 'pm');
+let loginErr = '';
+let showPwMgr = false;
+let showPmModal = false;
+let pmModalMode = 'login'; // 'login' | 'set'
+let pmTab = 'bulk'; // 'bulk' | 'tasks' | 'reports' | 'security'
+let pmBulkDisc = 'ALL';
+let pmBulkZone = 'ALL';
+let pmBulkSchool = 'ALL';
+let pmRepSchool = 'ALL';
+let pmRepEng = 'ALL';
+let pmTaskSchool = 'ALL';
+let pmTaskEng = 'ALL';
+let pmTaskStatus = 'ALL';
+
+function sha256Hex(str){
+  const rightRotate=(v,n)=>(v>>>n)|(v<<(32-n));
+  const mathPow=Math.pow, maxWord=mathPow(2,32);
+  let result='';
+  const words=[];
+  const utf8=unescape(encodeURIComponent(String(str||'')));
+  const asciiBitLength=utf8.length*8;
+  const hash=[];
+  const k=[];
+  let primeCounter=0;
+  const isPrime={};
+  for(let candidate=2;primeCounter<64;candidate++){
+    if(!isPrime[candidate]){
+      for(let i=0;i<313;i+=candidate)isPrime[i]=candidate;
+      hash[primeCounter]=(mathPow(candidate,.5)*maxWord)|0;
+      k[primeCounter++]=(mathPow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  const msg=utf8+'\x80';
+  while((msg.length+words.length*0)%64-56 && (utf8.length+1+((words.length*4)))%64!==56)break;
+  const bytes=[];
+  for(let i=0;i<utf8.length;i++)bytes.push(utf8.charCodeAt(i));
+  bytes.push(0x80);
+  while((bytes.length%64)!==56)bytes.push(0);
+  for(let i=0;i<bytes.length;i+=4){
+    words.push(((bytes[i]<<24)|(bytes[i+1]<<16)|(bytes[i+2]<<8)|bytes[i+3])>>>0);
+  }
+  words.push((asciiBitLength/maxWord)>>>0);
+  words.push(asciiBitLength>>>0);
+  let h=hash.slice(0,8);
+  for(let j=0;j<words.length;j+=16){
+    const w=words.slice(j,j+16);
+    const oldHash=h.slice(0);
+    for(let i=0;i<64;i++){
+      if(i>=16){
+        const w15=w[i-15],w2=w[i-2];
+        const s0=rightRotate(w15,7)^rightRotate(w15,18)^(w15>>>3);
+        const s1=rightRotate(w2,17)^rightRotate(w2,19)^(w2>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      const S1=rightRotate(h[4],6)^rightRotate(h[4],11)^rightRotate(h[4],25);
+      const ch=(h[4]&h[5])^(~h[4]&h[6]);
+      const temp1=(h[7]+S1+ch+k[i]+w[i])>>>0;
+      const S0=rightRotate(h[0],2)^rightRotate(h[0],13)^rightRotate(h[0],22);
+      const maj=(h[0]&h[1])^(h[0]&h[2])^(h[1]&h[2]);
+      const temp2=(S0+maj)>>>0;
+      h=[((temp1+temp2)>>>0),h[0],h[1],h[2],((h[3]+temp1)>>>0),h[4],h[5],h[6]];
+    }
+    for(let i=0;i<8;i++)h[i]=(h[i]+oldHash[i])>>>0;
+  }
+  for(let i=0;i<8;i++){
+    for(let j=3;j+1;j--){
+      const b=(h[i]>>(j*8))&255;
+      result+=((b<16)?'0':'')+b.toString(16);
+    }
+  }
+  return result;
+}
+
+function getEngPws(){
+  try{
+    const arr = JSON.parse(getLS(ENG_PWS_KEY));
+    if(Array.isArray(arr) && arr.length === S.length) return arr;
+  }catch(e){}
+  return DEF_ENG_PWS.slice();
+}
+function getDeptPws(){
+  try{
+    const obj = JSON.parse(getLS(DEPT_PWS_KEY));
+    if(obj && typeof obj === 'object') return Object.assign({}, DEF_DEPT_PWS, obj);
+  }catch(e){}
+  return Object.assign({}, DEF_DEPT_PWS);
+}
+function getPmPw(){ return getLS(PM_PW_KEY) || DEF_PM_PW; }
+function logoutRole(){
+  activeRole = '';
+  activeSchoolIdx = null;
+  activeDept = '';
+  pmUnlocked = false;
+  sel = null;
+  fDisc = 'ALL';
+  setLS(ROLE_KEY, '');
+  setLS(ENG_SCHOOL_KEY, '');
+  setLS(ENG_DEPT_KEY, '');
+  loginErr = '';
+  showPwMgr = false;
+  draw();
+}
+function landingGateHtml(){
+  return `<div style="min-height:85vh;display:flex;align-items:center;justify-content:center;padding:16px">
+    <div style="max-width:1040px;width:100%">
+      <div style="text-align:center;margin-bottom:22px">
+        <h1 style="font-size:26px;margin:0 0 6px">🏫 لوحة متابعة مشروع 5 مدارس طفولة مبكرة</h1>
+        <div class="mu">اختر بوابة الدخول المناسبة: مهندسو المدارس، مهندسو التخصصات، أو مدير المشروع</div>
+      </div>
+      ${loginErr?`<div style="background:color-mix(in srgb,var(--bad) 14%,transparent);border:1px solid var(--bad);color:var(--bad);border-radius:10px;padding:10px 14px;text-align:center;margin-bottom:14px;font-weight:bold">${esc(loginErr)}</div>`:''}
+      <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+        <div class="c" style="border-top:4px solid var(--ac);padding:20px">
+          <div style="font-size:30px;margin-bottom:6px">👷</div>
+          <h2 style="margin:0 0 4px;font-size:18px">مهندسو المدارس (مدني/معماري)</h2>
+          <div class="mu" style="margin-bottom:12px">كل مهندس يدخل على مدرسته فقط.</div>
+          <label class="mu" style="display:block;margin-bottom:4px">اختر المدرسة / المهندس:</label>
+          <select id="gate_eng_school" style="width:100%;box-sizing:border-box;margin-bottom:10px">
+            ${S.map((s,idx)=>`<option value="${idx}">${esc(s.n)} — ${esc(s.m.pe||'')}</option>`).join('')}
+          </select>
+          <input type="password" id="gate_eng_pw" placeholder="كلمة مرور المدرسة" style="width:100%;box-sizing:border-box;margin-bottom:10px">
+          <button style="width:100%" data-a="gate_login_eng">دخول إلى مدرستي</button>
+          
+        </div>
+        <div class="c" style="border-top:4px solid var(--wa);padding:20px">
+          <div style="font-size:30px;margin-bottom:6px">⚙️</div>
+          <h2 style="margin:0 0 4px;font-size:18px">مهندسو التخصصات (5 مدارس)</h2>
+          <div class="mu" style="margin-bottom:12px">دخول خاص بالكهرباء، الميكانيكا، المساحة، والسيفتي.</div>
+          <label class="mu" style="display:block;margin-bottom:4px">اختر التخصص / المهندس:</label>
+          <select id="gate_dept_key" style="width:100%;box-sizing:border-box;margin-bottom:10px">
+            <option value="el">كهرباء — ${esc(DEPT_META.el.name)}</option>
+            <option value="me">ميكانيكا — ${esc(DEPT_META.me.name)}</option>
+            <option value="sv">مساحة — ${esc(DEPT_META.sv.name)}</option>
+            <option value="sf">سيفتي (سلامة) — ${esc(DEPT_META.sf.name)}</option>
+          </select>
+          <input type="password" id="gate_dept_pw" placeholder="كلمة مرور التخصص" style="width:100%;box-sizing:border-box;margin-bottom:10px">
+          <button style="width:100%;background:var(--wa)" data-a="gate_login_dept">دخول التخصص</button>
+          
+        </div>
+        <div class="c" style="border-top:4px solid var(--ok);padding:20px">
+          <div style="font-size:30px;margin-bottom:6px">🛡️</div>
+          <h2 style="margin:0 0 4px;font-size:18px">دخول مدير المشروع</h2>
+          <div class="mu" style="margin-bottom:14px">صلاحيات كاملة: جميع المدارس، التعديل الجماعي، التاسكات، وكلمات المرور.</div>
+          <input type="password" id="gate_pm_pw" placeholder="كلمة مرور مدير المشروع" style="width:100%;box-sizing:border-box;margin-bottom:10px">
+          <button style="width:100%;background:var(--ok)" data-a="gate_login_pm">دخول مدير المشروع</button>
+          
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function pwMgrHtml(){
+  if(!showPwMgr || activeRole!=='pm') return '';
+  const pws = getEngPws();
+  const dpws = getDeptPws();
+  return `<div class="c np screen-only" style="margin-bottom:12px;border:1px solid var(--ac)">
+    <div class="row" style="margin-bottom:8px"><b>🔑 إدارة كلمات المرور (للمدير فقط)</b><button class="x" data-a="pw_mgr_toggle">×</button></div>
+    <div class="mu" style="margin-bottom:4px"><b>مهندسو المدارس (مدني/معماري):</b></div>
+    <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:10px">
+      ${S.map((s,idx)=>`<label style="font-size:12px;color:var(--mu)">${esc(s.n)} (${esc(s.m.pe||'')})<br><input type="text" id="mgr_eng_pw_${idx}" value="${esc(pws[idx]||'')}" style="width:100%;box-sizing:border-box;margin-top:3px"></label>`).join('')}
+    </div>
+    <div class="mu" style="margin-bottom:4px"><b>مهندسو التخصصات (كهرباء، ميكانيكا، مساحة، سيفتي):</b></div>
+    <div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:10px">
+      ${Object.keys(DEPT_META).map(k=>`<label style="font-size:12px;color:var(--mu)">${esc(DEPT_META[k].label)}<br><input type="text" id="mgr_dept_pw_${k}" value="${esc(dpws[k]||'')}" style="width:100%;box-sizing:border-box;margin-top:3px"></label>`).join('')}
+    </div>
+    <div class="ed" style="border-top:1px solid var(--bd);padding-top:10px">
+      <label>كلمة مرور مدير المشروع <input type="text" id="mgr_pm_pw" value="${esc(getPmPw())}" style="width:140px"></label>
+      <button data-a="pw_mgr_save">حفظ جميع الكلمات</button>
+    </div>
+  </div>`;
+}
+
+const PM_PK='schools5_pm_pk_v30';
+const PM_SK='schools5_pm_sk_v30';
+const PM_DEF_HASH='';
+function getPmHash(){return getLS(PM_PK)||PM_DEF_HASH;}
+function verifyPmPass(pw){
+  const h=sha256Hex(pw);
+  return h ? (h===getPmHash()) : (pw===getPmHash());
+}
+function pmAuthGuard(){ return true; }
+function applyBulkPctAllSchools(itemId, zone, disc, pct){
+  const val=Math.max(0,Math.min(100,Number(pct)||0));
+  let updated=0;
+  S.forEach((s,si)=>{
+    (s.t||[]).forEach((t,ti)=>{
+      if(t.id===itemId && t.z===zone && t.d===disc){
+        sp(t,val);
+        if(Array.isArray(t.subs)){
+          t.subs.forEach(sb=>{sb.p=val;});
+        }
+        updated++;
+      }
+    });
+  });
+  save();
+  toast(`تم تحديث البند ${itemId} إلى ${val}% في ${updated} مدرسة`);
+}
+function applyBulkSchoolPct(schoolIdx, pct){
+  const val=Math.max(0,Math.min(100,Number(pct)||0));
+  const s=S[schoolIdx];
+  if(!s)return;
+  (s.t||[]).forEach(t=>{
+    sp(t,val);
+    if(Array.isArray(t.subs))t.subs.forEach(sb=>{sb.p=val;});
+  });
+  save();
+  toast(`تم تحديث جميع بنود ${s.n} إلى ${val}%`);
+}
+function pmModalHtml(){return '';}
+function buildAllEngineersReportData(){
+  const rows=[];
+  S.forEach((s,si)=>{
+    const perf=getLastMonthEngPerf(s,si);
+    perf.forEach(e=>{
+      rows.push({
+        si, school:s.n, rk:e.rk, role:e.lbl, eng:e.name,
+        avgP:e.avgP, tasksCount:e.tasksCount, recentTasksCount:e.recentTasksCount,
+        doneCount:e.doneCount, overdueCount:e.overdueCount, rate:e.rate, perfScore:e.perfScore
+      });
+    });
+  });
+  return rows;
+}
+function pmPortalHtml(){
+  if(!pmUnlocked)return '';
+  const allEng=buildAllEngineersReportData();
+  const engNames=[...new Set(allEng.map(r=>r.eng))];
+  const filteredEng=allEng.filter(r=>{
+    if(pmRepSchool!=='ALL' && r.school!==pmRepSchool)return false;
+    if(pmRepEng!=='ALL' && r.eng!==pmRepEng)return false;
+    return true;
+  });
+
+  // Bulk BOQ items across all schools
+  const bulkItems=BOQ_RAW.filter(([id,z,d,u,q,v,n])=>{
+    if(pmBulkDisc!=='ALL' && d!==pmBulkDisc)return false;
+    if(pmBulkZone!=='ALL' && z!==pmBulkZone)return false;
+    return true;
+  });
+
+  // Tasks filter
+  const filteredWT=WT.map((it,idx)=>({...it,idx})).filter(it=>{
+    if(pmTaskSchool!=='ALL' && it.school!==pmTaskSchool)return false;
+    if(pmTaskEng!=='ALL' && it.eng!==pmTaskEng)return false;
+    if(pmTaskStatus==='done' && !it.done)return false;
+    if(pmTaskStatus==='open' && it.done)return false;
+    if(pmTaskStatus==='overdue' && getTaskStatus(it).code!=='overdue')return false;
+    return true;
+  });
+
+  return `<div class="pm-panel np screen-only">
+    <div class="row" style="margin-bottom:10px">
+      <div>
+        <b style="font-size:17px">🛡️ قسم مدير المشروع</b>
+        <div class="mu">تعديل نسب الإنجاز لجميع المدارس دفعة واحدة • إدارة التاسكات • تقارير المهندسين</div>
+      </div>
+    </div>
+    <div class="g" style="margin-bottom:12px">
+      ${S.map((sc,si)=>{
+        const actItems=(sc.t||[]).filter(t=>t.p>0&&t.p<100);
+        const pctVal=pc(sc);
+        const scTasks=WT.filter(x=>x.school===sc.n);
+        const scComp=computeCompliance(scTasks);
+        const perfList=getLastMonthEngPerf(sc,si);
+        const avgEng=perfList.length?Math.round(perfList.reduce((a,e)=>a+e.perfScore,0)/perfList.length):0;
+        return `<div class="c s" data-a="pm_open_school" data-i="${si}" style="border-top:3px solid var(--ac)">
+          <div class="row"><b>${esc(sc.n)}</b><span style="display:flex;gap:4px;align-items:center">${NOTIFS.filter(n=>n.school===sc.n&&!n.read).length?`<span class="badge b-bad">🔔 ${NOTIFS.filter(n=>n.school===sc.n&&!n.read).length}</span>`:''}<span class="badge ${pctVal>=70?'b-ok':'b-wa'}">${pctVal.toFixed(0)}%</span></span></div>
+          <div class="mu" style="margin:4px 0">الأنشطة الجارية: <b>${actItems.length}</b> بند</div>
+          <div class="mu">أداء المهندسين أسبوعياً: <b>${avgEng}%</b> <span class="pill">التزام ${scComp.rate}%</span></div>
+          <div class="mu" style="margin-top:4px;font-size:11px">مدني: ${esc(sc.m.pe)} • كهرباء: ${esc(sc.m.el)} • ميكانيكا: ${esc(sc.m.me)}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    ${NOTIFS.length?`<div class="eng-sheet" style="margin-bottom:10px;border-color:var(--wa)">
+      <div class="row"><b>🔔 الإشعارات الواردة من المهندسين (${NOTIFS.filter(n=>!n.read).length} غير مقروء)</b><span style="display:flex;gap:6px"><button class="t-mini" data-a="notif_read_all">تحديد الكل كمقروء</button><button class="t-mini dng" data-a="notif_clear">مسح الإشعارات</button></span></div>
+      <div style="max-height:140px;overflow-y:auto;margin-top:6px">
+        ${NOTIFS.slice(0,12).map(n=>`<div style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--bd);opacity:${n.read?.65:1}">
+          <span class="pill">${esc(n.school)}</span> ${esc(n.msg)} <span class="mu" style="font-size:10px">${esc(n.ts)}</span>
+        </div>`).join('')}
+      </div>
+    </div>`:''}
+    <div class="tab-bar">
+      <button class="tab-btn ${pmTab==='bulk'?'active':''}" data-a="pm_tab" data-tab="bulk">⚡ نسب الإنجاز (كل المدارس)</button>
+      <button class="tab-btn ${pmTab==='tasks'?'active':''}" data-a="pm_tab" data-tab="tasks">✅ ضبط التاسكات (${WT.length})</button>
+      <button class="tab-btn ${pmTab==='reports'?'active':''}" data-a="pm_tab" data-tab="reports">📊 تقارير المهندسين (${filteredEng.length})</button>
+      <button class="tab-btn ${pmTab==='track'?'active':''}" data-a="pm_tab" data-tab="track">📌 تتبع يومي (${TRK.length})</button>
+    </div>
+
+    ${pmTab==='bulk' ? `
+      <div class="ed" style="margin-bottom:10px">
+        <label>التخصص <select data-a="pm_b_disc"><option value="ALL">الكل</option>${['مدني','معماري','ميكانيكا','كهرباء'].map(x=>`<option value="${x}" ${pmBulkDisc===x?'selected':''}>${x}</option>`).join('')}</select></label>
+        <label>الموقع <select data-a="pm_b_zone"><option value="ALL">الكل</option>${['موقع عام','مبنى رئيسي','غرف خدمات وخزانات'].map(x=>`<option value="${x}" ${pmBulkZone===x?'selected':''}>${x}</option>`).join('')}</select></label>
+        <span class="pill">إجمالي البنود: ${bulkItems.length}</span>
+      </div>
+      <div class="gantt-wrap">
+        <table class="pm-tbl">
+          <thead>
+            <tr>
+              <th>الكود</th><th>الموقع</th><th>التخصص</th><th>البند</th>
+              ${S.map(s=>`<th style="min-width:92px">${esc(s.n)}</th>`).join('')}
+              <th style="min-width:145px">تعديل لكل المدارس %</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${bulkItems.map(([id,z,d,u,q,v,n])=>{
+              const vals=S.map(s=>{
+                const found=(s.t||[]).find(t=>t.id===id && t.z===z && t.d===d);
+                return found ? found.p : 0;
+              });
+              const avg=Math.round(vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length));
+              return `<tr>
+                <td><b>${esc(id)}</b></td>
+                <td>${esc(z)}</td>
+                <td>${esc(d)}</td>
+                <td>${esc(n)}</td>
+                ${vals.map((pv,si)=>`<td><input class="p" type="number" min="0" max="100" value="${pv}" data-a="pm_cell_p" data-si="${si}" data-id="${esc(id)}" data-z="${esc(z)}" data-d="${esc(d)}"> %</td>`).join('')}
+                <td>
+                  <div style="display:flex;gap:4px;align-items:center">
+                    <input class="p" type="number" min="0" max="100" value="${avg}" id="pm_all_${esc(id)}_${esc(z)}_${esc(d)}">
+                    <button class="t-mini" data-a="pm_apply_all" data-id="${esc(id)}" data-z="${esc(z)}" data-d="${esc(d)}">تعميم</button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    ` : ''}
+
+    ${pmTab==='tasks' ? `
+      <div class="ed" style="margin-bottom:10px">
+        <label>المدرسة <select data-a="pm_t_school"><option value="ALL">الكل</option>${S.map(s=>`<option value="${esc(s.n)}" ${pmTaskSchool===s.n?'selected':''}>${esc(s.n)}</option>`).join('')}</select></label>
+        <label>المهندس <select data-a="pm_t_eng"><option value="ALL">الكل</option>${engNames.map(en=>`<option value="${esc(en)}" ${pmTaskEng===en?'selected':''}>${esc(en)}</option>`).join('')}</select></label>
+        <label>الحالة <select data-a="pm_t_st"><option value="ALL" ${pmTaskStatus==='ALL'?'selected':''}>الكل</option><option value="open" ${pmTaskStatus==='open'?'selected':''}>قيد التنفيذ</option><option value="overdue" ${pmTaskStatus==='overdue'?'selected':''}>متأخر</option><option value="done" ${pmTaskStatus==='done'?'selected':''}>منجز</option></select></label>
+        <button class="t-mini" data-a="pm_t_shift7">+7 أيام ديدلاين للمتأخر</button>
+        <button class="t-mini" data-a="pm_t_mark_done">اعتماد المفلتر كمنجز</button>
+      </div>
+      <div class="gantt-wrap">
+        <table class="pm-tbl">
+          <thead><tr><th>تم</th><th>المدرسة</th><th>المهندس</th><th>التخصص</th><th>المهمة</th><th>صور الإنجاز</th><th>اعتماد المدير (منجز)</th><th>نسبة الانتهاء %</th><th>الديدلاين</th><th>ملاحظة المدير</th><th>حالة</th><th>حذف</th></tr></thead>
+          <tbody>
+            ${filteredWT.map(it=>{
+              const st=getTaskStatus(it);
+              return `<tr>
+                <td><input type="checkbox" class="chk" ${it.done?'checked':''} data-a="wt_done" data-idx="${it.idx}"></td>
+                <td>${esc(it.school)}</td>
+                <td><b>${esc(it.eng)}</b></td>
+                <td>${esc(it.disc)}</td>
+                <td>${esc(it.title)}</td>
+                <td><div style="display:flex;gap:4px;flex-wrap:wrap;min-width:90px">${(it.photos||[]).length?(it.photos||[]).map((ph,pi)=>`<img src="${ph.data}" style="width:42px;height:42px;object-fit:cover;border-radius:4px;border:1px solid var(--bd);cursor:pointer" data-a="view_photo" data-idx="${it.idx}" data-pi="${pi}" title="اضغط للتكبير">`).join(''):'<span class="mu">لا توجد صور</span>'}</div></td>
+                <td style="text-align:center"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:11px"><input type="checkbox" class="chk" ${it.approved?'checked':''} data-a="pm_approve_photo" data-idx="${it.idx}" ${(it.photos&&it.photos.length)?'':'title="لم تُرفع صور بعد"'}> ${it.approved?'<span style="color:var(--ok);font-weight:bold">معتمد</span>':'اعتماد'}</label></td>
+                <td><input class="p" type="number" min="0" max="100" value="${it.p||0}" data-a="wt_pct" data-idx="${it.idx}"> %</td>
+                <td><input type="date" value="${esc(it.due||ds(7))}" data-a="wt_due" data-idx="${it.idx}"></td>
+                <td><input type="text" value="${esc(it.note||'')}" data-a="wt_note" data-idx="${it.idx}" style="width:160px"></td>
+                <td><span class="badge ${st.cls}">${st.label}</span></td>
+                <td><button class="x" data-a="wt_rm" data-idx="${it.idx}">×</button></td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="9" class="mu">لا توجد تاسكات مطابقة للفلتر.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    ` : ''}
+
+    ${pmTab==='reports' ? `
+      <div class="ed" style="margin-bottom:10px">
+        <label>المدرسة <select data-a="pm_r_school"><option value="ALL">كل المدارس</option>${S.map(s=>`<option value="${esc(s.n)}" ${pmRepSchool===s.n?'selected':''}>${esc(s.n)}</option>`).join('')}</select></label>
+        <label>المهندس <select data-a="pm_r_eng"><option value="ALL">كل المهندسين</option>${engNames.map(en=>`<option value="${esc(en)}" ${pmRepEng===en?'selected':''}>${esc(en)}</option>`).join('')}</select></label>
+        <button class="t-mini" data-a="pm_r_csv">📥 تصدير CSV لتقرير المهندسين</button>
+        <button class="t-mini" data-a="pm_r_print">🖨 طباعة تقرير المهندسين</button>
+      </div>
+      <div class="gantt-wrap">
+        <table class="pm-tbl">
+          <thead><tr><th>المدرسة</th><th>المهندس</th><th>الدور</th><th>متوسط البنود</th><th>مهام (30 يوم)</th><th>منجز</th><th>متأخر</th><th>الالتزام %</th><th>مؤشر الأداء</th></tr></thead>
+          <tbody>
+            ${filteredEng.map(r=>`<tr>
+              <td>${esc(r.school)}</td>
+              <td><b>${esc(r.eng)}</b></td>
+              <td>${esc(r.role)}</td>
+              <td>${r.avgP}%</td>
+              <td>${r.recentTasksCount}</td>
+              <td>${r.doneCount}</td>
+              <td>${r.overdueCount}</td>
+              <td>${r.rate}%</td>
+              <td><b>${r.perfScore}%</b></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    ` : ''}
+
+    ${pmTab==='track' ? `
+      <div class="eng-sheet" style="margin-bottom:12px">
+        <div class="row" style="margin-bottom:8px"><b>➕ إضافة نشاط أو بند للتتبع اليومي (يظهر للمهندسين)</b></div>
+        <div class="ed" style="margin-top:0">
+          <label>المدرسة <select id="trk_school">${S.map((sc,si)=>`<option value="${si}">${esc(sc.n)}</option>`).join('')}</select></label>
+          <label>التخصص <select id="trk_disc"><option value="مدني">مدني</option><option value="معماري">معماري</option><option value="ميكانيكا">ميكانيكا</option><option value="كهرباء">كهرباء</option><option value="ALL">الكل</option></select></label>
+          <input id="trk_title" placeholder="اسم النشاط / البند المطلوب تتبعه يومياً..." style="flex:1;min-width:220px">
+          <input id="trk_code" placeholder="كود البند (اختياري)" style="width:120px">
+          <button data-a="trk_add">إضافة للتتبع</button>
+        </div>
+      </div>
+      ${TRK.length ? TRK.map((tr,ti)=>{
+        const logs = (tr.logs||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+        const latest = logs[0];
+        return `<div class="eng-sheet">
+          <div class="row" style="margin-bottom:6px">
+            <span><b>${esc(tr.title)}</b> ${tr.code?`<span class="pill">#${esc(tr.code)}</span>`:''} <span class="pill">${esc(tr.school)}</span> <span class="pill">${tr.disc==='ALL'?'كل التخصصات':esc(tr.disc)}</span> <span class="badge ${latest&&latest.p>=100?'b-ok':'b-wa'}">آخر نسبة: ${latest?latest.p:0}%</span> <span class="pill">آخر عمالة: ${latest?latest.workers:0}</span></span>
+            <button class="t-mini dng" data-a="trk_del" data-ti="${ti}">حذف التتبع</button>
+          </div>
+          ${logs.length ? `<table class="pm-tbl"><thead><tr><th style="width:100px">التاريخ</th><th style="width:80px">النسبة %</th><th style="width:80px">العمالة</th><th>ملاحظات اليوم</th><th style="width:180px">صور اليوم</th></tr></thead><tbody>
+            ${logs.map((lg,li)=>`<tr>
+              <td><b>${esc(lg.date)}</b></td>
+              <td><b>${lg.p}%</b></td>
+              <td>${lg.workers} عامل</td>
+              <td>${esc(lg.note||'-')}</td>
+              <td>${(lg.photos||[]).length ? lg.photos.map((ph,pi)=>`<img src="${ph.data}" style="width:40px;height:40px;object-fit:cover;border-radius:4px;border:1px solid var(--bd);margin-left:3px;cursor:pointer" data-a="view_trk_photo" data-ti="${ti}" data-date="${esc(lg.date)}" data-pi="${pi}">`).join('') : '<span class="mu">لا صور</span>'}</td>
+            </tr>`).join('')}
+          </tbody></table>` : '<div class="mu">لم يُسجّل أي تحديث يومي لهذا البند بعد.</div>'}
+        </div>`;
+      }).join('') : '<div class="mu">لا توجد بنود تحت التتبع اليومي حالياً.</div>'}
+    ` : ''}
+  </div>`;
+}
+
+
+
+function exportPrimaveraPDF(sIdx){
+  const s = S[sIdx];
+  const cpm = buildActivityCPM(s, sIdx);
+  const totalDays = Math.max(14, cpm.totalDur);
+  const todayStr = ds(0);
+  const addDays = d => {
+    const dt = new Date();
+    dt.setDate(dt.getDate() + d);
+    return dt.toISOString().slice(0,10);
+  };
+  const map = Object.fromEntries(cpm.acts.map(a=>[a.id,a]));
+
+  // Build SVG bars + arrows for print/PDF
+  const rowH = 30, leftCol = 320, chartW = 640, topPad = 26;
+  const svgH = topPad + cpm.acts.length * rowH + 14;
+  const xForDay = day => leftCol + (day / totalDays) * chartW;
+
+  let svgParts = [];
+  svgParts.push(`<defs>
+    <marker id="p_fs" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1f5fbf"/></marker>
+    <marker id="p_crit" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#c0392b"/></marker>
+    <marker id="p_ff" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#d9822b"/></marker>
+  </defs>`);
+  // Axis ticks
+  for(let t=0;t<=5;t++){
+    const d = Math.round((totalDays/5)*t);
+    const x = xForDay(d);
+    svgParts.push(`<line x1="${x}" y1="0" x2="${x}" y2="${svgH}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`);
+    svgParts.push(`<text x="${x}" y="15" font-size="10" fill="#475569" text-anchor="middle">يوم ${d} (${addDays(d)})</text>`);
+  }
+  const barCoords = {};
+  cpm.acts.forEach((a, idx)=>{
+    const y = topPad + idx * rowH;
+    const x1 = xForDay(a.es);
+    const x2 = xForDay(a.ef);
+    const w = Math.max(12, x2 - x1);
+    const fill = a.remPct===0 ? '#1e9e5a' : (a.critical ? '#c0392b' : '#1f5fbf');
+    barCoords[a.id] = {x1, x2, midY: y + 12};
+    svgParts.push(`<rect x="0" y="${y}" width="${leftCol+chartW}" height="${rowH}" fill="${idx%2===0?'#ffffff':'#f8fafc'}" stroke="#e2e8f0" stroke-width="0.5"/>`);
+    svgParts.push(`<text x="${leftCol+chartW-6}" y="${y+16}" font-size="10.5" font-weight="bold" fill="#0f172a" text-anchor="end">${esc(a.id)} - ${esc(a.name.slice(0,32))}</text>`);
+    svgParts.push(`<rect x="${x1}" y="${y+4}" width="${w}" height="16" rx="3" fill="${fill}"/>`);
+    svgParts.push(`<text x="${x1 + w/2}" y="${y+15}" font-size="9" fill="#fff" text-anchor="middle">${a.dur}ي</text>`);
+  });
+  // Arrows
+  cpm.acts.forEach(a=>{
+    const dst = barCoords[a.id];
+    if(!dst) return;
+    (a.predIds||[]).forEach(pid=>{
+      const srcBar = barCoords[pid];
+      if(!srcBar) return;
+      const isCrit = a.critical && map[pid] && map[pid].critical;
+      const sx = a.type==='SS' ? srcBar.x1 : srcBar.x2;
+      const dx = a.type==='FF' ? dst.x2 : dst.x1;
+      const midX = sx + 8;
+      const col = isCrit ? '#c0392b' : (a.type==='FF' ? '#d9822b' : '#1f5fbf');
+      const marker = isCrit ? 'url(#p_crit)' : (a.type==='FF' ? 'url(#p_ff)' : 'url(#p_fs)');
+      const dash = a.type==='SS' ? 'stroke-dasharray="4,2"' : '';
+      svgParts.push(`<path d="M ${sx} ${srcBar.midY} L ${midX} ${srcBar.midY} L ${midX} ${dst.midY} L ${dx} ${dst.midY}" fill="none" stroke="${col}" stroke-width="${isCrit?1.8:1.2}" ${dash} marker-end="${marker}"/>`);
+    });
+  });
+
+  const rowsHtml = cpm.acts.map(a=>`<tr>
+    <td><b>${esc(a.id)}</b></td>
+    <td>${esc(a.name)}</td>
+    <td>${esc(a.eng)} (${esc(a.disc)})</td>
+    <td>${addDays(a.es)}</td>
+    <td>${addDays(a.ef)}</td>
+    <td>${a.dur}ي</td>
+    <td>${a.float}ي</td>
+    <td>${esc(a.predIds.join(',')||'-')} (${a.type}${a.lag?'+'+a.lag:''})</td>
+    <td>${a.actualP}% → ${a.targetP}%</td>
+  </tr>`).join('');
+
+  const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Primavera CPM - ${esc(s.n)}</title>
+  <style>
+    body{font-family:Tahoma,Arial,sans-serif;margin:18px;color:#0f172a;font-size:11px}
+    .hdr{display:flex;justify-content:space-between;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:10px}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;background:#f1f5f9;padding:8px 10px;border-radius:6px;margin-bottom:10px;font-size:11px}
+    .leg i{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-left:4px}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:10.5px}
+    th,td{border:1px solid #cbd5e1;padding:4px 6px;text-align:right}
+    th{background:#0f172a;color:#fff}
+    @media print{@page{size:A4 landscape;margin:10mm}}
+  </style></head><body>
+    <div class="hdr">
+      <div><h2 style="margin:0">مخرج الجدول الزمني (Primavera CPM) — ${esc(s.n)}</h2><div>المسار الحرج: <b>${esc(cpm.critPath||'-')}</b> | الإنجاز الحالي: <b>${cpm.actualAvg.toFixed(1)}%</b></div></div>
+      <div style="text-align:left"><div>التاريخ: <b>${todayStr}</b></div><div>الانتهاء المتوقع: <b>${cpm.finishDate}</b> (${cpm.totalDur} يوم)</div></div>
+    </div>
+    <div class="legend">
+      <span class="leg"><i style="background:#c0392b"></i> مسار حرج / FS</span>
+      <span class="leg"><i style="background:#1f5fbf"></i> علاقة FS / SS (متقطع)</span>
+      <span class="leg"><i style="background:#d9822b"></i> علاقة FF</span>
+      <span class="leg"><i style="background:#1e9e5a"></i> منجز 100%</span>
+    </div>
+    <svg width="100%" viewBox="0 0 ${leftCol+chartW} ${svgH}" style="border:1px solid #cbd5e1;background:#fff">${svgParts.join('')}</svg>
+    <table><thead><tr><th>الكود</th><th>النشاط</th><th>المهندس / التخصص</th><th>البداية</th><th>النهاية</th><th>المدة</th><th>الفائض</th><th>العلاقة</th><th>الإنجاز</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+    <script>window.onload=()=>setTimeout(()=>window.print(),250);<\/script>
+  </body></html>`;
+  const w = window.open('', '_blank');
+  if(w){ w.document.write(html); w.document.close(); }
+  else { toast('يرجى السماح بالنوافذ المنبثقة لتصدير PDF'); }
+}
+
+function drawPrimaveraArrows(){
+  document.querySelectorAll('.g-rel-svg').forEach(n=>n.remove());
+  if(!ganttShowArrows || sel===null || schoolTab!=='gantt') return;
+  const sIdx = sel;
+  const stage = document.getElementById('gantt_stage_'+sIdx);
+  const tbl = document.getElementById('gantt_tbl_'+sIdx);
+  if(!stage || !tbl) return;
+  const cpm = buildActivityCPM(S[sIdx], sIdx);
+  const map = Object.fromEntries(cpm.acts.map(a=>[a.id,a]));
+  const stageRect = stage.getBoundingClientRect();
+  const bars = {};
+  tbl.querySelectorAll('tbody tr').forEach(tr=>{
+    const bar = tr.querySelector('.g-bar[data-gid]');
+    if(!bar) return;
+    const gid = bar.dataset.gid;
+    const r = bar.getBoundingClientRect();
+    bars[gid] = {
+      left: r.left - stageRect.left,
+      right: r.right - stageRect.left,
+      midY: (r.top + r.bottom)/2 - stageRect.top,
+      crit: bar.classList.contains('crit')
+    };
+  });
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','g-rel-svg');
+  svg.setAttribute('width', stage.scrollWidth);
+  svg.setAttribute('height', stage.scrollHeight);
+  svg.innerHTML = `<defs>
+    <marker id="arr_fs" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1f5fbf"/></marker>
+    <marker id="arr_crit" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#c0392b"/></marker>
+    <marker id="arr_ss" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#1f5fbf"/></marker>
+    <marker id="arr_ff" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#d9822b"/></marker>
+  </defs>`;
+  cpm.acts.forEach(a=>{
+    const dst = bars[a.id];
+    if(!dst) return;
+    (a.predIds||[]).forEach(pid=>{
+      const srcBar = bars[pid];
+      if(!srcBar) return;
+      const isCrit = a.critical && map[pid] && map[pid].critical;
+      const x1 = a.type==='SS' ? srcBar.left : srcBar.right;
+      const x2 = a.type==='FF' ? dst.right : dst.left;
+      const y1 = srcBar.midY, y2 = dst.midY;
+      const elbow = Math.max(10, Math.min(26, Math.abs(x2-x1)*0.25));
+      const dPath = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${(x1+elbow).toFixed(1)} ${y1.toFixed(1)} L ${(x1+elbow).toFixed(1)} ${y2.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      const col = isCrit ? '#c0392b' : (a.type==='FF' ? '#d9822b' : '#1f5fbf');
+      const marker = isCrit ? 'url(#arr_crit)' : (a.type==='FF' ? 'url(#arr_ff)' : 'url(#arr_fs)');
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', dPath);
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke', col);
+      path.setAttribute('stroke-width', isCrit ? '2' : '1.35');
+      path.setAttribute('stroke-dasharray', a.type==='SS' ? '4,2' : 'none');
+      path.setAttribute('opacity', isCrit ? '0.95' : '0.72');
+      path.setAttribute('marker-end', marker);
+      svg.appendChild(path);
+    });
+  });
+  stage.appendChild(svg);
+}
+
+function draw(){
+ const a=document.getElementById('app');
+ if(!activeRole){
+   a.className='w';
+   a.innerHTML=landingGateHtml();
+   return;
+ }
+ pmUnlocked = (activeRole === 'pm');
+ if(activeRole === 'eng' && activeSchoolIdx !== null){
+   sel = activeSchoolIdx;
+   filterSchool = S[activeSchoolIdx] ? S[activeSchoolIdx].n : 'ALL';
+   reportSchoolIdx = activeSchoolIdx;
+ }
+ const canSeeMoney = (activeRole==='pm');
+ a.className='w '+((showVal && canSeeMoney)?'':'hide-val ')+(!canSeeMoney?'x-mo ':'')+Object.keys(MAP).filter(k=>!C[k]).map(k=>'x-'+MAP[k]).join(' ');
+ if(activeRole === 'dept' && activeDept && DEPT_META[activeDept] && DEPT_META[activeDept].disc !== 'ALL'){
+   fDisc = DEPT_META[activeDept].disc;
+ }
+ const roleBadge = activeRole==='pm'
+   ? '🛡️ وضع مدير المشروع (صلاحيات كاملة)'
+   : (activeRole==='dept' && DEPT_META[activeDept]
+       ? `⚙️ ${esc(DEPT_META[activeDept].label)} — ${esc(DEPT_META[activeDept].name)}`
+       : `👷 مهندس مدرسة: ${activeSchoolIdx!==null && S[activeSchoolIdx] ? esc(S[activeSchoolIdx].n) + ' — ' + esc(S[activeSchoolIdx].m.pe||'') : ''}`);
+ const pmBanner=`<div class="pm-lock-banner np screen-only">
+   <div><b>${roleBadge}</b></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+     ${activeRole==='pm'?'<button class="l" data-a="pw_mgr_toggle">🔑 كلمات المرور</button>':''}
+     <button class="l" style="color:var(--bad);border-color:var(--bad)" data-a="role_logout">🚪 تسجيل الخروج</button>
+   </div>
+ </div>`;
+ a.innerHTML=pmBanner+pwMgrHtml()+panel()+(pmUnlocked?pmPortalHtml():'')+`<div class="screen-only">${reportDrawer()}${trkDrawer()}${weeklyDrawer()}${sel===null?home():detail(sel)}</div>`+buildPrintSheets();
+ requestAnimationFrame(drawPrimaveraArrows);
+}
+
+document.addEventListener('input',e=>{
+  if(e.target.id=='q'){q=e.target.value;draw();const el=document.getElementById('q');if(el){el.focus();el.setSelectionRange(q.length,q.length)}return;}
+  if(e.target.dataset.a=='wt_note'){const idx=+e.target.dataset.idx;if(WT[idx]){WT[idx].note=e.target.value;saveWT();}}
+  if(e.target.dataset.a=='rep_note'){const idx=Math.min(S.length-1,Math.max(0,reportSchoolIdx||0));RN[S[idx].n]=e.target.value;saveRN();}
+  if(e.target.dataset.a=='g_note'){const k=e.target.dataset.i+'_'+e.target.dataset.gid;ganttNotes[k]=e.target.value;saveGanttNotes();}
+});
+
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const a=el.dataset.a,i=+el.dataset.i,j=+el.dataset.j;
+ if(a=='open'){sel=i;window.scrollTo(0,0)}
+ else if(a=='wk_import'){if(activeRole!=='pm')return;try{const W=JSON.parse((document.getElementById('wk_json')||{}).value||'');if(!W.project||!Array.isArray(W.schools)||!(W.project.week>(WKD.project.week||0)))throw new Error('week');WKD=W;wkApply(W);toast('تم استيراد التقرير الأسبوعي رقم '+W.project.week);}catch(e){toast('تعذر الاستيراد: تأكد من صحة JSON ورقم أسبوع أحدث من الحالي');return;}}
+ else if(a=='back'){if(activeRole==='pm'||activeRole==='dept'){sel=null;schoolTab='items';rs=false}}
+ else if(a=='op'){op=!op}
+ else if(a=='freset'){fDisc='ALL';fZone='ALL';fStatus='ALL';q=''}
+ else if(a=='sub'){const sk=`${i}_${j}`;openSubs[sk]=!openSubs[sk]}
+ else if(a=='del'){S[i].t.splice(j,1);save();toast('تم حذف البند')}
+ else if(a=='add'){const n=document.getElementById('nn').value.trim();if(!n)return;S[i].t.push({id:'NEW',z:document.getElementById('nz').value,d:document.getElementById('nd').value,u:'LS',q:1,v:Math.max(0,parseFloat(document.getElementById('nv').value)||0),n,p:0,s:ds(0),d2:ds(14),h:[]});save();toast('تمت إضافة البند')}
+ else if(a=='chk'){const m=el.dataset.m!==undefined?+el.dataset.m:null;toggleTask(i,j,m);}
+ else if(a=='rep_toggle'){showReportDrawer=!showReportDrawer;if(showReportDrawer)showTaskDrawer=false;}
+ else if(a=='rep_open_school'){reportSchoolIdx=i;showReportDrawer=true;showTaskDrawer=false;window.scrollTo(0,0);}
+ else if(a=='rep_print'){triggerPrintReport();return;}
+ else if(a=='stab'){schoolTab=el.dataset.tab||'items';}
+ else if(a=='g_sub'){const k=`${i}_${el.dataset.gid}`;ganttExpandedSubs[k]=!ganttExpandedSubs[k];}
+ else if(a=='g_toggle_all_subs'){ganttShowAllSubs=!ganttShowAllSubs;}
+ else if(a=='g_copy_rep'){const cpm=buildActivityCPM(S[i],i);const lines=cpm.acts.filter(x=>ganttNotes[i+'_'+x.id]&&ganttNotes[i+'_'+x.id].trim()).map(x=>`[${x.id}] ${x.name}: ${ganttNotes[i+'_'+x.id].trim()}`);const txt=lines.length?lines.join('\n'):'لا توجد تقارير مسجلة';if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});toast('تم تجهيز/نسخ تقرير الجدول الزمني');}
+ else if(a=='g_extract_wt'){extractWeeklyTasksFromGantt(i);showTaskDrawer=true;}
+ else if(a=='g_apply_sim'){targetPctBySchool[i]=parseFloat(el.dataset.tpct)||100;crewFactorBySchool[i]=parseFloat(el.dataset.cfac)||1;toast('تم تطبيق السيناريو على الجدول الزمني');}
+ else if(a=='g_reset_sim'){delete targetPctBySchool[i];delete crewFactorBySchool[i];delete ganttDiscBySchool[i];toast('تمت إعادة ضبط السيناريو');}
+ else if(a=='g_toggle_arrows'){ganttShowArrows=!ganttShowArrows;}
+ else if(a=='g_pdf'){exportPrimaveraPDF(i);return;}
+ else if(a=='cp_xlsx'){downloadSchoolRelXlsx(i);return;}
+ else if(a=='wt_toggle'){showTaskDrawer=!showTaskDrawer;if(showTaskDrawer){showReportDrawer=false;showTrkDrawer=false;}}
+ else if(a=='trk_toggle'){showTrkDrawer=!showTrkDrawer;if(showTrkDrawer){showTaskDrawer=false;showReportDrawer=false;}}
+ else if(a=='trk_add'){
+   const si=parseInt((document.getElementById('trk_school')||{}).value||'0',10);
+   const disc=(document.getElementById('trk_disc')||{}).value||'مدني';
+   const title=((document.getElementById('trk_title')||{}).value||'').trim();
+   const code=((document.getElementById('trk_code')||{}).value||'').trim();
+   if(!title){toast('اكتب اسم النشاط أو البند أولاً');return;}
+   TRK.unshift({id:'trk_'+Date.now(), school:S[si]?S[si].n:'', si, disc, title, code, created:ds(0), logs:[]});
+   saveTRK();
+   toast('تمت إضافة البند للتتبع اليومي وسيظهر للمهندس');
+ }
+ else if(a=='trk_del'){TRK.splice(+el.dataset.ti,1);saveTRK();toast('تم حذف التتبع');}
+ else if(a=='trk_save_day'){
+   const ti=+el.dataset.ti, tr=TRK[ti];
+   if(tr){
+     const today=ds(0);
+     const p=Math.min(100,Math.max(0,parseFloat((document.getElementById('trk_p_'+ti)||{}).value)||0));
+     const workers=Math.max(0,parseInt((document.getElementById('trk_w_'+ti)||{}).value||'0',10));
+     const note=((document.getElementById('trk_n_'+ti)||{}).value||'').trim();
+     tr.logs=tr.logs||[];
+     let lg=tr.logs.find(l=>l.date===today);
+     if(lg){lg.p=p;lg.workers=workers;lg.note=note;}
+     else{tr.logs.push({date:today,p,workers,note,photos:[]});}
+     saveTRK();
+     pushNotif(tr.school,`تحديث يومي (${today}) لبند «${tr.title}»: ${p}% | عمالة: ${workers}`,'track');
+     toast('تم حفظ تحديث اليوم وإرسال إشعار لمدير المشروع');
+   }
+ }
+ else if(a=='view_trk_photo'){
+   const ti=+el.dataset.ti, dt=el.dataset.date, pi=+el.dataset.pi;
+   const tr=TRK[ti];
+   const lg=tr&&tr.logs&&tr.logs.find(l=>l.date===dt);
+   const ph=lg&&lg.photos&&lg.photos[pi];
+   if(ph){
+     const w=window.open('','_blank');
+     if(w){w.document.write(`<html dir="rtl"><body style="margin:0;background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;color:#fff;font-family:Tahoma"><img src="${ph.data}" style="max-width:95vw;max-height:85vh;border-radius:8px"><p>${esc(tr.title)} — ${esc(dt)}</p></body></html>`);w.document.close();}
+   }
+   return;
+ }
+ else if(a=='wt_toggle_analytics'){showAnalytics=!showAnalytics;}
+ else if(a=='wt_clear'){WT=[];filterEngKey='ALL';filterSchool='ALL';saveWT();toast('تم تفريغ التاسك الأسبوعي');}
+ else if(a=='wt_rm'){WT.splice(+el.dataset.idx,1);saveWT();toast('تم الحذف');}
+ else if(a=='wt_print_eng'){triggerPrint(el.dataset.ek||'ALL');return;}
+ else if(a=='wt_print_all'){triggerPrint('ALL');return;}
+ else if(a=='tren'){const t=S[i].t[j];const nn=prompt('إعادة صياغة البند الرئيسي:',t.n);if(nn&&nn.trim()){t.n=nn.trim();save();toast('تم تحديث صياغة البند');}}
+ else if(a=='sren'){const m=+el.dataset.m,subs=getSubs(i,j);const nn=prompt('إعادة صياغة البند الفرعي:',subs[m].n);if(nn&&nn.trim()){subs[m].n=nn.trim();save();toast('تم تحديث صياغة البند الفرعي');}}
+ else if(a=='sdel'){const m=+el.dataset.m;getSubs(i,j).splice(m,1);save();toast('تم حذف البند الفرعي');}
+ else if(a=='sadd'){const subs=getSubs(i,j);const nEl=document.getElementById(`sn_${i}_${j}`),uEl=document.getElementById(`su_${i}_${j}`),qEl=document.getElementById(`sq_${i}_${j}`);if(!nEl||!nEl.value.trim())return;subs.push({id:'SUB',u:(uEl&&uEl.value||'LS').trim(),q:parseFloat(qEl&&qEl.value)||1,v:0,n:nEl.value.trim(),p:0});save();toast('تمت إضافة البند الفرعي');}
+ else if(a=='s_auto_p'){S[i].manualP=null;save();toast('تمت إعادة الإنجاز للحساب التلقائي')}
+ else if(a=='reset'){if(!rs){rs=true}else{S=def();save();rs=false;toast('تمت إعادة ضبط البيانات')}}
+
+ else if(a=='gate_login_eng'){
+   const sIdx=parseInt((document.getElementById('gate_eng_school')||{}).value||'0',10);
+   const pw=((document.getElementById('gate_eng_pw')||{}).value||'').trim();
+   const pws=getEngPws();
+   if(pw && pw===pws[sIdx]){
+     activeRole='eng';
+     activeSchoolIdx=sIdx;
+     pmUnlocked=false;
+     sel=sIdx;
+     setLS(ROLE_KEY,'eng');
+     setLS(ENG_SCHOOL_KEY,String(sIdx));
+     loginErr='';
+     toast(`مرحباً بك في لوحة مدرسة ${S[sIdx].n}`);
+   } else {
+     loginErr=`كلمة مرور مدرسة ${S[sIdx]?S[sIdx].n:''} غير صحيحة`;
+   }
+ }
+ else if(a=='gate_login_dept'){
+   const dk=(document.getElementById('gate_dept_key')||{}).value||'';
+   const pw=((document.getElementById('gate_dept_pw')||{}).value||'').trim();
+   const dpws=getDeptPws();
+   if(dk && DEPT_META[dk] && pw && pw===dpws[dk]){
+     activeRole='dept';
+     activeDept=dk;
+     activeSchoolIdx=null;
+     pmUnlocked=false;
+     sel=null;
+     fDisc=DEPT_META[dk].disc;
+     setLS(ROLE_KEY,'dept');
+     setLS(ENG_DEPT_KEY,dk);
+     setLS(ENG_SCHOOL_KEY,'');
+     loginErr='';
+     toast(`مرحباً بك ${DEPT_META[dk].name} (${DEPT_META[dk].label})`);
+   } else {
+     loginErr=`كلمة مرور ${DEPT_META[dk]?DEPT_META[dk].label:'التخصص'} غير صحيحة`;
+   }
+ }
+ else if(a=='gate_login_pm'){
+   const pw=((document.getElementById('gate_pm_pw')||{}).value||'').trim();
+   if(pw===getPmPw()){activeRole='pm';activeSchoolIdx=null;activeDept='';pmUnlocked=true;setLS(ROLE_KEY,'pm');setLS(ENG_SCHOOL_KEY,'');setLS(ENG_DEPT_KEY,'');loginErr='';toast('مرحباً بك في بوابة مدير المشروع');}
+   else{loginErr='كلمة مرور مدير المشروع غير صحيحة';}
+ }
+ else if(a=='role_logout'){logoutRole();return;}
+ else if(a=='pw_mgr_toggle'){showPwMgr=!showPwMgr;}
+ else if(a=='pw_mgr_save'){
+   const newPws=S.map((_,idx)=>((document.getElementById('mgr_eng_pw_'+idx)||{}).value||'').trim());
+   const newDeptPws={};
+   Object.keys(DEPT_META).forEach(k=>{newDeptPws[k]=((document.getElementById('mgr_dept_pw_'+k)||{}).value||'').trim();});
+   const pPw=((document.getElementById('mgr_pm_pw')||{}).value||'').trim();
+   if(newPws.some(x=>x.length<3)||Object.values(newDeptPws).some(x=>x.length<3)||pPw.length<3){toast('كل كلمة مرور يجب أن تكون 3 أحرف على الأقل');return;}
+   setLS(ENG_PWS_KEY,JSON.stringify(newPws));
+   setLS(DEPT_PWS_KEY,JSON.stringify(newDeptPws));
+   setLS(PM_PW_KEY,pPw);
+   showPwMgr=false;
+   toast('تم حفظ جميع كلمات المرور بنجاح');
+ }
+ else if(a=='pm_open_login'){pmModalMode='login';showPmModal=true;}
+ else if(a=='pm_open_set'){if(!pmAuthGuard())return;pmModalMode='set';showPmModal=true;}
+ else if(a=='pm_switch_set'){pmModalMode='set';}
+ else if(a=='pm_switch_login'){pmModalMode='login';}
+ else if(a=='pm_modal_close'||a=='pm_backdrop'){showPmModal=false;}
+ else if(a=='pm_login_submit'){
+   const pw=(document.getElementById('pm_pw_input')||{}).value||'';
+   if(verifyPmPass(pw)){pmUnlocked=true;setLS(PM_SK,'1');showPmModal=false;toast('تم فتح قسم مدير المشروع');}
+   else{toast('كلمة المرور غير صحيحة');return;}
+ }
+ else if(a=='pm_set_submit'){
+   const pw=(document.getElementById('pm_pw_input')||{}).value||'';
+   const cpw=(document.getElementById('pm_pw_confirm')||{}).value||'';
+   if(pw.length<4){toast('كلمة المرور يجب أن تكون 4 أحرف على الأقل');return;}
+   if(pw!==cpw){toast('تأكيد كلمة المرور غير متطابق');return;}
+   setLS(PM_PK,sha256Hex(pw));pmUnlocked=true;setLS(PM_SK,'1');showPmModal=false;toast('تم تحديث كلمة مرور مدير المشروع');
+ }
+ else if(a=='pm_lock'){pmUnlocked=false;setLS(PM_SK,'0');toast('تم قفل قسم مدير المشروع');}
+ else if(a=='pm_tab'){if(!pmAuthGuard())return;pmTab=el.dataset.tab||'bulk';}
+ else if(a=='pm_open_school'){sel=i;schoolTab='items';reportSchoolIdx=i;showReportDrawer=true;NOTIFS.forEach(n=>{if(S[i]&&n.school===S[i].n)n.read=true;});saveNOTIFS();window.scrollTo(0,0);}
+ else if(a=='notif_read_all'){NOTIFS.forEach(n=>n.read=true);saveNOTIFS();toast('تم تحديد جميع الإشعارات كمقروءة');}
+ else if(a=='notif_clear'){NOTIFS=[];saveNOTIFS();toast('تم مسح الإشعارات');}
+ else if(a=='view_photo'){
+   const idx=+el.dataset.idx, pi=+el.dataset.pi;
+   const ph=WT[idx]&&WT[idx].photos&&WT[idx].photos[pi];
+   if(ph){
+     const w=window.open('','_blank');
+     if(w){w.document.write(`<html dir="rtl"><body style="margin:0;background:#0f172a;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;color:#fff;font-family:Tahoma"><img src="${ph.data}" style="max-width:95vw;max-height:85vh;border-radius:8px"><p>${esc(ph.name||'صورة الإنجاز')} — ${esc(ph.ts||'')}</p></body></html>`);w.document.close();}
+   }
+   return;
+ }
+ else if(a=='pm_apply_all'){
+   if(!pmAuthGuard())return;
+   const id=el.dataset.id,z=el.dataset.z,d=el.dataset.d;
+   const inp=document.getElementById('pm_all_'+id+'_'+z+'_'+d);
+   applyBulkPctAllSchools(id,z,d,inp?inp.value:0);
+ }
+ else if(a=='pm_t_shift7'){
+   if(!pmAuthGuard())return;
+   let n=0;WT.forEach(it=>{if(!it.done && getTaskStatus(it).code==='overdue'){it.due=ds(7);n++;}});
+   saveWT();toast(`تم تمديد الديدلاين لـ ${n} مهمة متأخرة`);
+ }
+ else if(a=='pm_t_mark_done'){
+   if(!pmAuthGuard())return;
+   let n=0;WT.forEach(it=>{
+     if((pmTaskSchool==='ALL'||it.school===pmTaskSchool) && (pmTaskEng==='ALL'||it.eng===pmTaskEng) && !it.done){
+       it.done=true;it.doneDate=ds(0);n++;
+     }
+   });
+   saveWT();toast(`تم اعتماد ${n} مهمة كمنجزة`);
+ }
+ else if(a=='pm_r_csv'){
+   if(!pmAuthGuard())return;
+   const rows=buildAllEngineersReportData().filter(r=>(pmRepSchool==='ALL'||r.school===pmRepSchool)&&(pmRepEng==='ALL'||r.eng===pmRepEng));
+   const csv=['المدرسة,المهندس,الدور,متوسط البنود,مهام 30 يوم,منجز,متأخر,الالتزام %,مؤشر الأداء'].concat(
+     rows.map(r=>[r.school,r.eng,r.role,r.avgP,r.recentTasksCount,r.doneCount,r.overdueCount,r.rate,r.perfScore].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','))
+   ).join('\n');
+   const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+   const u=URL.createObjectURL(blob);const aEl=document.createElement('a');aEl.href=u;aEl.download='Engineers_Report_All_Schools.csv';document.body.appendChild(aEl);aEl.click();aEl.remove();setTimeout(()=>URL.revokeObjectURL(u),800);
+   toast('تم تصدير تقرير المهندسين CSV');
+ }
+ else if(a=='pm_r_print'){if(!pmAuthGuard())return;triggerPrintReport();return;}
+ else return;
+ draw();
+});
+
+document.addEventListener('change',e=>{
+ const el=e.target,a=el.dataset.a;if(!a)return;
+ if(a=='fdisc'){fDisc=el.value;draw();return}
+ if(a=='fzone'){fZone=el.value;draw();return}
+ if(a=='fstatus'){fStatus=el.value;draw();return}
+ if(a=='tval'){showVal=el.checked;draw();return}
+ if(a=='c'){C[el.dataset.k]=el.checked?1:0;sv();draw();return}
+ if(a=='wt_filter_school'){filterSchool=el.value;filterEngKey='ALL';draw();return}
+ if(a=='wt_filter_eng'){filterEngKey=el.value;draw();return}
+ if(a=='rep_school'){reportSchoolIdx=+el.value||0;draw();return}
+ const i=+el.dataset.i,j=+el.dataset.j,m=+el.dataset.m,v=Math.max(0,parseFloat(el.value)||0);
+ if(a=='sp'){const t=S[i].t[j],subs=getSubs(i,j);if(subs[m]){subs[m].p=Math.min(100,v);const avg=subs.reduce((acc,x)=>acc+(x.p||0),0)/subs.length;sp(t,Math.round(avg));}save();draw();return}
+ if(a=='wt_done'){const idx=+el.dataset.idx;if(WT[idx]){WT[idx].done=el.checked;WT[idx].doneDate=el.checked?ds(0):null;if(el.checked){WT[idx].p=100;pushNotif(WT[idx].school,`تم إنجاز التاسك: ${WT[idx].title} (${WT[idx].eng})`,'done');}saveWT();draw();}return}
+ if(a=='pm_approve_photo'){
+   const idx=+el.dataset.idx;
+   if(WT[idx]){
+     WT[idx].approved=el.checked;
+     if(el.checked){
+       WT[idx].done=true;
+       WT[idx].p=100;
+       WT[idx].doneDate=ds(0);
+       const st=getTaskStatus(WT[idx]);
+       saveWT();
+       toast(`تم اعتماد إنجاز التاسك (${st.label}) وتحديث معدل الأداء`);
+     }else{
+       WT[idx].done=false;
+       WT[idx].doneDate=null;
+       saveWT();
+       toast('تم إلغاء اعتماد الإنجاز');
+     }
+     draw();
+   }
+   return;
+ }
+ if(a=='wt_pct'){const idx=+el.dataset.idx;if(WT[idx]){const pv=Math.max(0,Math.min(100,v));WT[idx].p=pv;if(pv===100){WT[idx].done=true;WT[idx].doneDate=ds(0);}saveWT();toast(`تم تحديث نسبة إنجاز التاسك إلى ${pv}%`);draw();}return}
+ if(a=='trk_photo'){
+   const ti=+el.dataset.ti, file=el.files&&el.files[0];
+   if(!file||!TRK[ti])return;
+   compressImage(file,1024,0.72).then(dataUrl=>{
+     if(!dataUrl){toast('تعذر قراءة الصورة');return;}
+     const today=ds(0);
+     TRK[ti].logs=TRK[ti].logs||[];
+     let lg=TRK[ti].logs.find(l=>l.date===today);
+     if(!lg){lg={date:today,p:0,workers:0,note:'',photos:[]};TRK[ti].logs.push(lg);}
+     lg.photos=lg.photos||[];
+     lg.photos.push({name:file.name, data:dataUrl, ts:new Date().toLocaleString('ar-SA')});
+     saveTRK();
+     pushNotif(TRK[ti].school,`تم رفع صورة يومية (${today}) على بند: ${TRK[ti].title}`,'photo');
+     toast(`تم ضغط وحفظ صورة اليوم (${getLSUsageMB().toFixed(2)} MB مستخدم)`);
+     draw();
+   });
+   return;
+ }
+ if(a=='wt_photo'){
+   const idx=+el.dataset.idx;
+   const file=el.files&&el.files[0];
+   if(!file||!WT[idx])return;
+   compressImage(file,1024,0.72).then(dataUrl=>{
+     if(!dataUrl){toast('تعذر قراءة الصورة');return;}
+     WT[idx].photos=WT[idx].photos||[];
+     WT[idx].photos.push({name:file.name, data:dataUrl, ts:new Date().toLocaleString('ar-SA')});
+     saveWT();
+     pushNotif(WT[idx].school,`تم رفع صورة إنجاز على التاسك: ${WT[idx].title} (${WT[idx].eng})`,'photo');
+     toast(`تم ضغط الصورة وحفظها وإرسال إشعار (${getLSUsageMB().toFixed(2)} MB مستخدم)`);
+     draw();
+   });
+   return;
+ }
+ if(a=='wt_due'){const idx=+el.dataset.idx;if(WT[idx]){WT[idx].due=el.value;saveWT();draw();}return}
+ if(a=='g_target'){targetPctBySchool[i]=Math.min(100,Math.max(0,v));draw();return}
+ if(a=='g_crew'){crewFactorBySchool[i]=parseFloat(el.value)||1;draw();return}
+ if(a=='g_disc'){ganttDiscBySchool[i]=el.value;draw();return}
+ if(a=='s_manual_p'){S[i].manualP=Math.min(100,v);save();draw();return}
+ if(a=='s_b'){S[i].b=v;save();draw();return}
+ if(a=='s_pd'){S[i].pd=v;save();draw();return}
+ if(a=='s_m_pe'){S[i].m.pe=el.value.trim();save();draw();return}
+ if(a=='s_m_el'){S[i].m.el=el.value.trim();save();draw();return}
+ if(a=='s_m_me'){S[i].m.me=el.value.trim();save();draw();return}
+
+ if(a=='pm_b_disc'){pmBulkDisc=el.value;draw();return}
+ if(a=='pm_b_zone'){pmBulkZone=el.value;draw();return}
+ if(a=='pm_t_school'){pmTaskSchool=el.value;draw();return}
+ if(a=='pm_t_eng'){pmTaskEng=el.value;draw();return}
+ if(a=='pm_t_st'){pmTaskStatus=el.value;draw();return}
+ if(a=='pm_r_school'){pmRepSchool=el.value;draw();return}
+ if(a=='pm_r_eng'){pmRepEng=el.value;draw();return}
+ if(a=='pm_cell_p'){
+   if(!pmAuthGuard()){draw();return}
+   const si=+el.dataset.si,id=el.dataset.id,z=el.dataset.z,d=el.dataset.d,pv=Math.max(0,Math.min(100,v));
+   const s=S[si];
+   if(s){
+     const t=(s.t||[]).find(x=>x.id===id&&x.z===z&&x.d===d);
+     if(t){sp(t,pv);if(Array.isArray(t.subs))t.subs.forEach(sb=>sb.p=pv);save();}
+   }
+   draw();return;
+ }
+ if(a=='tp')sp(S[i].t[j],Math.min(100,v));else if(a=='tv')S[i].t[j].v=v;else if(a=='ts')S[i].t[j].s=el.value;else if(a=='td')S[i].t[j].d2=el.value;
+ save();draw();
+});
+draw();
+})();
+</script>
+</body>
+</html>
